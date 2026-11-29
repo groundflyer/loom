@@ -311,16 +311,11 @@ struct StandardBenchmarkSuite
         std::string
         info() const noexcept
         {
-            if constexpr(K::is_straightline)
-                return fmt::format("simd;{};{}",
-                                   TypeInfo<T>::chars,
-                                   base::sample_size);
-            else
-                return fmt::format("predicated;ts:{};tbd:{};{};{}",
-                                   ts,
-                                   tbd,
-                                   TypeInfo<T>::chars,
-                                   base::sample_size);
+            return fmt::format("predicated;ts:{};tbd:{};{};{}",
+                               ts,
+                               tbd,
+                               TypeInfo<T>::chars,
+                               base::sample_size);
         }
 
         std::chrono::steady_clock::duration
@@ -465,46 +460,181 @@ struct StandardBenchmarkSuite
         }
     };
 
+    template <typename T>
+    struct ScalarBaseStraightline
+    {
+        using K         = KT<T>;
+        using in_types  = typelist::maybe_to<vm::input_types<K>, std::tuple>;
+        using out_types = typelist::maybe_to<vm::output_types<K>, std::tuple>;
+
+        const std::size_t sample_size;
+
+        const in_types      input;
+        volatile out_types& sink;
+
+        template <typename F>
+        std::chrono::steady_clock::duration
+        scalar(F&& f) const noexcept
+        {
+            ElapsedTimer<> timer;
+
+            for(std::size_t i = 0; i < sample_size; ++i)
+                sink = invopply(f, input);
+
+            return timer.elapsed();
+        }
+    };
+
+    template <typename T>
+    struct RefStraightline : ScalarBaseStraightline<T>
+    {
+        using base = ScalarBaseStraightline<T>;
+
+        std::string
+        info() const noexcept
+        {
+            return fmt::format("reference;{};{}",
+                               TypeInfo<T>::chars,
+                               base::sample_size);
+        }
+
+        std::chrono::steady_clock::duration
+        operator()() const noexcept
+        {
+            return base::scalar(R{});
+        }
+    };
+
+    template <typename T>
+    struct BSEStraightline : ScalarBaseStraightline<T>
+    {
+        using base = ScalarBaseStraightline<T>;
+        using K    = base::K;
+
+        std::string
+        info() const noexcept
+        {
+            return fmt::format("scalar;{};{}",
+                               TypeInfo<T>::chars,
+                               base::sample_size);
+        }
+
+        std::chrono::steady_clock::duration
+        operator()() const noexcept
+        {
+            vm::bse::function<K> f;
+
+            return base::scalar(f);
+        }
+    };
+
+    template <typename T>
+    struct SIMDStraightline
+    {
+        using K        = KT<T>;
+        using in_types = typelist::maybe_to<
+            typelist::map<vm::simd::native_vector, vm::input_types<K>>,
+            std::tuple>;
+        using out_types = typelist::maybe_to<
+            typelist::map<vm::simd::native_vector, vm::output_types<K>>,
+            std::tuple>;
+
+        static constexpr std::size_t N = vm::simd::native_vector_extent_v<T>;
+
+        const std::size_t sample_size;
+
+        const in_types      input;
+        volatile out_types& sink;
+
+        std::string
+        info() const noexcept
+        {
+            return fmt::format("simd;{};{}", TypeInfo<T>::chars, sample_size);
+        }
+
+        std::chrono::steady_clock::duration
+        operator()() const noexcept
+        {
+            ElapsedTimer<> timer;
+
+            vm::simd::compact_function<K> f;
+
+            for(std::size_t i = 0; i < sample_size / N; ++i)
+                sink = invopply(f, input);
+
+            return timer.elapsed();
+        }
+    };
+
     template <typename T, typename... Args>
     auto
     operator()(const std::size_t sample_size,
                RandomState&      rs,
                Args&&... args) const noexcept
     {
-        using bt        = Base<T>;
-        using in_types  = bt::in_types;
-        using out_types = bt::out_types;
-        using invs_t    = bt::invs_t;
-        using outs_t    = bt::outs_t;
-
         constexpr GM<T> gm{};
         auto            g = gm(rs);
 
-        invs_t inputs = typelist::maybe_collect(
-            in_types{},
-            []<typename I>(const std::size_t sample_size) noexcept
-            { return AV<I>(sample_size); },
-            sample_size);
-
-        std::ranges::for_each(invopply(zipper, inputs),
-                              [&g](auto&& input) noexcept { input = g(); });
-
-        outs_t sink = typelist::maybe_collect(
-            out_types{},
-            []<typename O>() noexcept
-            {
-                return static_cast<O*>(__builtin_alloca_with_align(
-                    vm::simd::native_vector_extent_v<O> * sizeof(O),
-                    vm::simd::simd_width * 8));
-            });
-
         if constexpr(KT<T>::is_straightline)
-            return run_benchmarks(std::forward<Args>(args)...,
-                                  Ref<T>{sample_size, inputs, sink},
-                                  BSE<T>{sample_size, inputs, sink},
-                                  SIMDCompact<T>{sample_size, inputs, sink});
+        {
+            using sbt              = ScalarBaseStraightline<T>;
+            using scalar_in_types  = sbt::in_types;
+            using scalar_out_types = sbt::out_types;
+
+            using vbt            = SIMDStraightline<T>;
+            using simd_in_types  = vbt::in_types;
+            using simd_out_types = vbt::out_types;
+
+            const scalar_in_types     scalar_inputs = g();
+            volatile scalar_out_types scalar_sink;
+
+            simd_in_types simd_inputs;
+            for(std::size_t i = 0; i < vbt::N; ++i)
+            {
+                const scalar_in_types v = g();
+
+                if constexpr(is_tuple_v<simd_in_types>)
+                    zip_with_for_each([i](auto& input, const auto& val) noexcept
+                                      { input[i] = val; },
+                                      simd_inputs,
+                                      v);
+                else
+                    simd_inputs[i] = v;
+            }
+            volatile simd_out_types simd_sink;
+
+            return run_benchmarks(
+                std::forward<Args>(args)...,
+                RefStraightline<T>{sample_size, scalar_inputs, scalar_sink},
+                BSEStraightline<T>{sample_size, scalar_inputs, scalar_sink},
+                SIMDStraightline<T>{sample_size, simd_inputs, simd_sink});
+        }
         else
         {
+            using bt        = Base<T>;
+            using in_types  = bt::in_types;
+            using out_types = bt::out_types;
+            using invs_t    = bt::invs_t;
+            using outs_t    = bt::outs_t;
+
+            invs_t inputs = typelist::maybe_collect(
+                in_types{},
+                []<typename I>(const std::size_t sample_size) noexcept
+                { return AV<I>(sample_size); },
+                sample_size);
+
+            std::ranges::for_each(invopply(zipper, inputs),
+                                  [&g](auto&& input) noexcept { input = g(); });
+
+            outs_t sink = typelist::maybe_collect(
+                out_types{},
+                []<typename O>() noexcept
+                {
+                    return static_cast<O*>(__builtin_alloca_with_align(
+                        vm::simd::native_vector_extent_v<O> * sizeof(O),
+                        vm::simd::simd_width * 8));
+                });
+
             using utr1 = std::ratio<1, 2>;
             using utr2 = std::ratio<1, 16>;
 
