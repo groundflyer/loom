@@ -17,7 +17,6 @@
 // You should have received a copy of the GNU General Public License
 // along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
-
 #pragma once
 
 #include <cassert>
@@ -32,7 +31,9 @@
 #define _REINIT
 #endif
 
-#define FORCE_INLINE __attribute__((always_inline, nodebug))
+#define FORCE_INLINE     __attribute__((always_inline, nodebug))
+
+#define ASM_LABEL(LABEL) asm volatile(#LABEL "%=:" :::)
 
 /// @brief Project's main namespace.
 namespace loom
