@@ -168,6 +168,21 @@ ratio2percent() noexcept
            static_cast<double>(N) * 100;
 }
 
+struct DNO
+{
+    template <typename T>
+    void FORCE_INLINE
+    operator()(T& value) const noexcept
+    {
+        if constexpr(sizeof(T) > 8)
+            asm volatile("" : "+v"(value));
+        else
+            asm volatile("" : "+r"(value));
+    }
+};
+
+inline constexpr DNO dno;
+
 template <typename T>
 using AV = std::vector<T, vm::simd::SIMDAlignedAllocator<T>>;
 
@@ -469,8 +484,7 @@ struct StandardBenchmarkSuite
 
         const std::size_t sample_size;
 
-        const in_types      input;
-        volatile out_types& sink;
+        const in_types input;
 
         template <typename F>
         std::chrono::steady_clock::duration
@@ -478,8 +492,14 @@ struct StandardBenchmarkSuite
         {
             ElapsedTimer<> timer;
 
+            in_types in = input;
+
             for(std::size_t i = 0; i < sample_size; ++i)
-                sink = invopply(f, input);
+            {
+                invoeach(dno, in);
+                auto r = invopply(f, in);
+                invoeach(dno, r);
+            }
 
             return timer.elapsed();
         }
@@ -543,8 +563,7 @@ struct StandardBenchmarkSuite
 
         const std::size_t sample_size;
 
-        const in_types      input;
-        volatile out_types& sink;
+        const in_types input;
 
         std::string
         info() const noexcept
@@ -559,8 +578,14 @@ struct StandardBenchmarkSuite
 
             vm::simd::compact_function<K> f;
 
+            in_types in = input;
+
             for(std::size_t i = 0; i < sample_size / N; ++i)
-                sink = invopply(f, input);
+            {
+                invoeach(dno, in);
+                auto r = invopply(f, in);
+                invoeach(dno, r);
+            }
 
             return timer.elapsed();
         }
@@ -577,16 +602,13 @@ struct StandardBenchmarkSuite
 
         if constexpr(KT<T>::is_straightline)
         {
-            using sbt              = ScalarBaseStraightline<T>;
-            using scalar_in_types  = sbt::in_types;
-            using scalar_out_types = sbt::out_types;
+            using sbt             = ScalarBaseStraightline<T>;
+            using scalar_in_types = sbt::in_types;
 
-            using vbt            = SIMDStraightline<T>;
-            using simd_in_types  = vbt::in_types;
-            using simd_out_types = vbt::out_types;
+            using vbt           = SIMDStraightline<T>;
+            using simd_in_types = vbt::in_types;
 
-            const scalar_in_types     scalar_inputs = g();
-            volatile scalar_out_types scalar_sink;
+            const scalar_in_types scalar_inputs = g();
 
             simd_in_types simd_inputs;
             for(std::size_t i = 0; i < vbt::N; ++i)
@@ -601,13 +623,12 @@ struct StandardBenchmarkSuite
                 else
                     simd_inputs[i] = v;
             }
-            volatile simd_out_types simd_sink;
 
             return run_benchmarks(
                 std::forward<Args>(args)...,
-                RefStraightline<T>{sample_size, scalar_inputs, scalar_sink},
-                BSEStraightline<T>{sample_size, scalar_inputs, scalar_sink},
-                SIMDStraightline<T>{sample_size, simd_inputs, simd_sink});
+                RefStraightline<T>{sample_size, scalar_inputs},
+                BSEStraightline<T>{sample_size, scalar_inputs},
+                SIMDStraightline<T>{sample_size, simd_inputs});
         }
         else
         {
