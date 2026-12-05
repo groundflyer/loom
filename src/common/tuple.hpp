@@ -477,9 +477,23 @@ struct is_foreachable<F, std::pair<T1, T2>, Args...> :
 {
 };
 
+template <typename F, typename T1, typename T2, typename... Args>
+struct is_foreachable<F, std::pair<T1, T2>&, Args...> :
+    std::bool_constant<std::is_invocable_v<F, T1&, Args...> &&
+                       std::is_invocable_v<F, T2&, Args...>>
+{
+};
+
 template <typename F, typename... Ts, typename... Args>
 struct is_foreachable<F, std::tuple<Ts...>, Args...> :
     std::bool_constant<std::conjunction_v<std::is_invocable<F, Ts, Args...>...>>
+{
+};
+
+template <typename F, typename... Ts, typename... Args>
+struct is_foreachable<F, std::tuple<Ts...>&, Args...> :
+    std::bool_constant<
+        std::conjunction_v<std::is_invocable<F, Ts&, Args...>...>>
 {
 };
 
@@ -489,9 +503,22 @@ struct is_foreachable<F, std::array<T, N>, Args...> :
 {
 };
 
+template <typename F, std::size_t N, typename T, typename... Args>
+struct is_foreachable<F, std::array<T, N>&, Args...> :
+    std::bool_constant<std::is_invocable_v<F, T&, Args...>>
+{
+};
+
 template <typename F, typename... Ts, typename... Args>
 struct is_foreachable<F, unique_tuple<Ts...>, Args...> :
     std::bool_constant<std::conjunction_v<std::is_invocable<F, Ts, Args...>...>>
+{
+};
+
+template <typename F, typename... Ts, typename... Args>
+struct is_foreachable<F, unique_tuple<Ts...>&, Args...> :
+    std::bool_constant<
+        std::conjunction_v<std::is_invocable<F, Ts&, Args...>...>>
 {
 };
 
@@ -903,7 +930,7 @@ template <typename F, typename ValOrTuple, typename... Args>
 constexpr void
 invoeach(F&& f, ValOrTuple&& mt, Args&&... args)
 {
-    if constexpr(is_foreachable_v<F, std::remove_cvref_t<ValOrTuple>, Args...>)
+    if constexpr(is_foreachable_v<F, ValOrTuple, Args...>)
         for_each(std::forward<ValOrTuple>(mt),
                  std::forward<F>(f),
                  std::forward<Args>(args)...);
