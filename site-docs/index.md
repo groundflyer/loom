@@ -1,6 +1,6 @@
 # Loom
 
-**A proof-of-concept virtual machine for SPMD execution, embedded in C++.**
+**A proof-of-concept virtual machine for SPMD execution.**
 
 ## Overview
 
@@ -47,10 +47,11 @@ Conventional reconvergence mechanisms help manage this problem, but they cannot 
 
 This raises an interesting question:
 **what if we stopped trying to keep threads in their original groups and instead regrouped them dynamically based on their current execution paths?**
+[Read further.](arch/overview.md)
 
 ## Benchmarks
 
-There are quite a few benchmarks available. See [Getting Started](getting-started.md) on how to run them and [Benchmark Results](bm-results.md)
+There are just a few benchmarks available. See [Getting Started](getting-started.md) on how to run them and [Benchmark Results](bm-results.md)
 to compare the results across different hardware.
 
 ## Demo
@@ -63,8 +64,44 @@ Executing the  kernel on the hybrid VM backend makes the path tracer inherently 
   Your browser does not support video playback.
 </video>
 
+## Status
+
+The project started as a virtual machine embedded in C++, mainly because this seemed to be the quickest way to put the concept to the test.
+The prototype produced some promising results,
+but its current design has reached several limitations that make further development increasingly difficult.
+
+`Kernel development complexity`
+
+:   The only way to write kernels is currently through assembly. Even relatively simple programs become cumbersome to write and maintain this way.
+    The project provides libraries for running kernels and inspecting their execution state,
+    but these help with debugging rather than the actual development process.
+
+`C++ as the host language`
+
+:   The situation is further complicated by the fact that the VM is embedded in C++.
+    Kernels are effectively compiled together with the host code, relying heavily on C++ templates and metaprogramming.
+    This makes the development experience rather unpleasant, especially when things go wrong.
+    If you've ever seen the error messages produced by C++ compilers for deeply nested template instantiations, you probably know what I mean.
+
+`Compilation memory consumption`
+
+:   Deep template instantiation chains also come at a significant cost in compilation resources.
+    Memory consumption grows rapidly with kernel complexity.
+    For example, compiling the Path Tracer V2 kernel requires around 30 GB of RAM.
+    This makes experimentation and development increasingly impractical.
+
+`Performance scaling`
+
+:   Despite extensive optimizations and vectorization, performance degrades significantly as control flow becomes more complex.
+    The VM's execution model is implemented on top of C++, so its performance is inevitably affected by the limitations and overhead of
+    the host language and runtime environment. Calling conventions are among the suspected bottlenecks.
+
+These limitations  make the current implementation a poor foundation for further experimentation.
+The project is therefore on hold while a more suitable implementation approach is being considered.
+
 ## Documentation
 
 - [Getting Started](getting-started.md) -- Instructions how to build and benchmark.
 - [Architecture Overview](arch/overview.md) -- Abstract machine, execution model and scheduling.
+- [Article](arch/article.md) -- Academic approach to explain the concept.
 - [API Reference](api.md) -- Generated C++ API documentation.
