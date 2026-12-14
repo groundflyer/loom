@@ -610,6 +610,7 @@ Variables</h2></td></tr>
 <tr class="memitem:aa1e215522b896a3434047386f546537e" id="r_aa1e215522b896a3434047386f546537e"><td class="memItemLeft">constexpr std::size_t&#160;</td><td class="memItemRight"><a class="el" href="#aa1e215522b896a3434047386f546537e">def_sample_size</a> = 1000000</td></tr>
 <tr class="memitem:a5c5a247aa6dd6b4cf45e2f6bbd447565" id="r_a5c5a247aa6dd6b4cf45e2f6bbd447565"><td class="memTemplParams" colspan="2">template&lt;std::size_t ss = def_sample_size&gt; </td></tr>
 <tr class="memitem:a5c5a247aa6dd6b4cf45e2f6bbd447565 template"><td class="memItemLeft">constexpr auto&#160;</td><td class="memItemRight"><a class="el" href="#a5c5a247aa6dd6b4cf45e2f6bbd447565">sample_size_opt</a></td></tr>
+<tr class="memitem:a27aa747797e1960aa8417842cfd1ee89" id="r_a27aa747797e1960aa8417842cfd1ee89"><td class="memItemLeft">constexpr DNO&#160;</td><td class="memItemRight"><a class="el" href="#a27aa747797e1960aa8417842cfd1ee89">dno</a></td></tr>
 <tr class="memitem:ga69a4cafb4286297f3c24f7307a9dbc31" id="r_ga69a4cafb4286297f3c24f7307a9dbc31"><td class="memTemplParams" colspan="2">template&lt;CharSequence S&gt; </td></tr>
 <tr class="memitem:ga69a4cafb4286297f3c24f7307a9dbc31 template"><td class="memItemLeft">constexpr std::string_view&#160;</td><td class="memItemRight"><a class="el" href="group__CTString.html#ga69a4cafb4286297f3c24f7307a9dbc31">cs2sv</a></td></tr>
 <tr class="memdesc:ga69a4cafb4286297f3c24f7307a9dbc31"><td class="mdescLeft">&#160;</td><td class="mdescRight">Convert <a class="el" href="group__CTString.html#ga872f3618645ab19393ce66edb62e1f1d" title="Compile-time string.">char_sequence</a> <code class="param">S</code> to std::string_view.  <br /></td></tr>
@@ -726,7 +727,7 @@ template&lt;typename T&gt; </div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="benchmarks_2utils_8hpp_source.html#l00175">175</a> of file <a class="el" href="benchmarks_2utils_8hpp_source.html">utils.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="benchmarks_2utils_8hpp_source.html#l00190">190</a> of file <a class="el" href="benchmarks_2utils_8hpp_source.html">utils.hpp</a>.</p>
 
 </div>
 </div>
@@ -744,7 +745,7 @@ template&lt;typename T&gt; </div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="benchmarks_2utils_8hpp_source.html#l00172">172</a> of file <a class="el" href="benchmarks_2utils_8hpp_source.html">utils.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="benchmarks_2utils_8hpp_source.html#l00187">187</a> of file <a class="el" href="benchmarks_2utils_8hpp_source.html">utils.hpp</a>.</p>
 
 </div>
 </div>
@@ -1631,17 +1632,17 @@ template&lt;typename F, typename Tuple&gt; </div>
 
 <p>Drop-in substitute for std::apply with <a class="el" href="classloom_1_1unique__tuple.html" title="Tuple class template for objects that aren&#39;t default- or copy-constructible.">unique_tuple</a>. </p>
 
-<p class="definition">Definition at line <a class="el" href="tuple_8hpp_source.html#l00674">674</a> of file <a class="el" href="tuple_8hpp_source.html">tuple.hpp</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  675</span>{</div>
-<div class="line"><span class="lineno">  676</span>    <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(detail::use_std_apply&lt;std::remove_cvref_t&lt;Tuple&gt;&gt;::value)</div>
-<div class="line"><span class="lineno">  677</span>        <span class="keywordflow">return</span> std::apply(std::forward&lt;F&gt;(f), std::forward&lt;Tuple&gt;(t));</div>
-<div class="line"><span class="lineno">  678</span>    <span class="keywordflow">else</span></div>
-<div class="line"><span class="lineno">  679</span>        <span class="keywordflow">return</span> detail::apply_impl(</div>
-<div class="line"><span class="lineno">  680</span>            std::forward&lt;F&gt;(f),</div>
-<div class="line"><span class="lineno">  681</span>            std::forward&lt;Tuple&gt;(t),</div>
-<div class="line"><span class="lineno">  682</span>            std::make_index_sequence&lt;</div>
-<div class="line"><span class="lineno">  683</span>                std::tuple_size_v&lt;std::remove_cvref_t&lt;Tuple&gt;&gt;&gt;{});</div>
-<div class="line"><span class="lineno">  684</span>}</div>
+<p class="definition">Definition at line <a class="el" href="tuple_8hpp_source.html#l00701">701</a> of file <a class="el" href="tuple_8hpp_source.html">tuple.hpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  702</span>{</div>
+<div class="line"><span class="lineno">  703</span>    <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(detail::use_std_apply&lt;std::remove_cvref_t&lt;Tuple&gt;&gt;::value)</div>
+<div class="line"><span class="lineno">  704</span>        <span class="keywordflow">return</span> std::apply(std::forward&lt;F&gt;(f), std::forward&lt;Tuple&gt;(t));</div>
+<div class="line"><span class="lineno">  705</span>    <span class="keywordflow">else</span></div>
+<div class="line"><span class="lineno">  706</span>        <span class="keywordflow">return</span> detail::apply_impl(</div>
+<div class="line"><span class="lineno">  707</span>            std::forward&lt;F&gt;(f),</div>
+<div class="line"><span class="lineno">  708</span>            std::forward&lt;Tuple&gt;(t),</div>
+<div class="line"><span class="lineno">  709</span>            std::make_index_sequence&lt;</div>
+<div class="line"><span class="lineno">  710</span>                std::tuple_size_v&lt;std::remove_cvref_t&lt;Tuple&gt;&gt;&gt;{});</div>
+<div class="line"><span class="lineno">  711</span>}</div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -1672,13 +1673,13 @@ template&lt;template&lt; typename... &gt; typename Tuple = std::tuple, typename 
 
 <p>Convert std::array to tuple. </p>
 
-<p class="definition">Definition at line <a class="el" href="tuple_8hpp_source.html#l00921">921</a> of file <a class="el" href="tuple_8hpp_source.html">tuple.hpp</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  922</span>{</div>
-<div class="line"><span class="lineno">  923</span>    <span class="keywordflow">return</span> std::apply([](<span class="keyword">const</span> <span class="keyword">auto</span>... vals) <span class="keyword">constexpr</span> <span class="keyword">noexcept</span></div>
-<div class="line"><span class="lineno">  924</span>                          -&gt; <a class="code hl_typedef" href="group__Typelist.html#ga506a992045b92d561ffdf348b809689d">typelist::to</a>&lt;<a class="code hl_typedef" href="group__Typelist.html#ga37b448e73d800475ee9bfe9f63c164a5">typelist::repeat&lt;N, T&gt;</a>, Tuple&gt;</div>
-<div class="line"><span class="lineno">  925</span>                      { <span class="keywordflow">return</span> {vals...}; },</div>
-<div class="line"><span class="lineno">  926</span>                      a);</div>
-<div class="line"><span class="lineno">  927</span>}</div>
+<p class="definition">Definition at line <a class="el" href="tuple_8hpp_source.html#l00948">948</a> of file <a class="el" href="tuple_8hpp_source.html">tuple.hpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  949</span>{</div>
+<div class="line"><span class="lineno">  950</span>    <span class="keywordflow">return</span> std::apply([](<span class="keyword">const</span> <span class="keyword">auto</span>... vals) <span class="keyword">constexpr</span> <span class="keyword">noexcept</span></div>
+<div class="line"><span class="lineno">  951</span>                          -&gt; <a class="code hl_typedef" href="group__Typelist.html#ga506a992045b92d561ffdf348b809689d">typelist::to</a>&lt;<a class="code hl_typedef" href="group__Typelist.html#ga37b448e73d800475ee9bfe9f63c164a5">typelist::repeat&lt;N, T&gt;</a>, Tuple&gt;</div>
+<div class="line"><span class="lineno">  952</span>                      { <span class="keywordflow">return</span> {vals...}; },</div>
+<div class="line"><span class="lineno">  953</span>                      a);</div>
+<div class="line"><span class="lineno">  954</span>}</div>
 <div class="ttc" id="agroup__Typelist_html_ga37b448e73d800475ee9bfe9f63c164a5"><div class="ttname"><a href="group__Typelist.html#ga37b448e73d800475ee9bfe9f63c164a5">loom::typelist::repeat</a></div><div class="ttdeci">detail::repeat&lt; N, Ts... &gt;::type repeat</div><div class="ttdoc">Constructs type_sequence repeating classes Ts N times.</div><div class="ttdef"><b>Definition</b> <a href="tmp_8hpp_source.html#l00781">tmp.hpp:781</a></div></div>
 <div class="ttc" id="agroup__Typelist_html_ga506a992045b92d561ffdf348b809689d"><div class="ttname"><a href="group__Typelist.html#ga506a992045b92d561ffdf348b809689d">loom::typelist::to</a></div><div class="ttdeci">detail::to&lt; Source, Target &gt;::type to</div><div class="ttdoc">Convert type_sequence Source to Target class template.</div><div class="ttdef"><b>Definition</b> <a href="tmp_8hpp_source.html#l01110">tmp.hpp:1110</a></div></div>
 </div><!-- fragment -->
@@ -1720,21 +1721,21 @@ template&lt;typename T, std::size_t N1, std::size_t N2, typename... Rest&gt; </d
 
 <p>Concatenate arrays. </p>
 
-<p class="definition">Definition at line <a class="el" href="tuple_8hpp_source.html#l00765">765</a> of file <a class="el" href="tuple_8hpp_source.html">tuple.hpp</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  768</span>{</div>
-<div class="line"><span class="lineno">  769</span>    <span class="keyword">const</span> <span class="keyword">auto</span> ret =</div>
-<div class="line"><span class="lineno">  770</span>        detail::array_cat_impl(<a class="code hl_variable" href="#a5d80d16504269ce7b296cda56c29aab2">first</a>,</div>
-<div class="line"><span class="lineno">  771</span>                               <a class="code hl_variable" href="#a5a1d354ed84acf56169585fc53c1548d">second</a>,</div>
-<div class="line"><span class="lineno">  772</span>                               std::make_index_sequence&lt;N1 + N2&gt;{});</div>
-<div class="line"><span class="lineno">  773</span> </div>
-<div class="line"><span class="lineno">  774</span>    <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(<span class="keyword">sizeof</span>...(rest))</div>
-<div class="line"><span class="lineno">  775</span>        <span class="keywordflow">return</span> <a class="code hl_function" href="#add29dd6e92c0f22a48f4a8160aa08900">array_cat</a>(ret, rest...);</div>
-<div class="line"><span class="lineno">  776</span>    <span class="keywordflow">else</span></div>
-<div class="line"><span class="lineno">  777</span>        <span class="keywordflow">return</span> ret;</div>
-<div class="line"><span class="lineno">  778</span>}</div>
+<p class="definition">Definition at line <a class="el" href="tuple_8hpp_source.html#l00792">792</a> of file <a class="el" href="tuple_8hpp_source.html">tuple.hpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  795</span>{</div>
+<div class="line"><span class="lineno">  796</span>    <span class="keyword">const</span> <span class="keyword">auto</span> ret =</div>
+<div class="line"><span class="lineno">  797</span>        detail::array_cat_impl(<a class="code hl_variable" href="#a5d80d16504269ce7b296cda56c29aab2">first</a>,</div>
+<div class="line"><span class="lineno">  798</span>                               <a class="code hl_variable" href="#a5a1d354ed84acf56169585fc53c1548d">second</a>,</div>
+<div class="line"><span class="lineno">  799</span>                               std::make_index_sequence&lt;N1 + N2&gt;{});</div>
+<div class="line"><span class="lineno">  800</span> </div>
+<div class="line"><span class="lineno">  801</span>    <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(<span class="keyword">sizeof</span>...(rest))</div>
+<div class="line"><span class="lineno">  802</span>        <span class="keywordflow">return</span> <a class="code hl_function" href="#add29dd6e92c0f22a48f4a8160aa08900">array_cat</a>(ret, rest...);</div>
+<div class="line"><span class="lineno">  803</span>    <span class="keywordflow">else</span></div>
+<div class="line"><span class="lineno">  804</span>        <span class="keywordflow">return</span> ret;</div>
+<div class="line"><span class="lineno">  805</span>}</div>
 <div class="ttc" id="anamespaceloom_html_a5a1d354ed84acf56169585fc53c1548d"><div class="ttname"><a href="#a5a1d354ed84acf56169585fc53c1548d">loom::second</a></div><div class="ttdeci">constexpr fn::elem_fn&lt; 1 &gt; second</div><div class="ttdoc">Niebloid that always returns the second element of a tuple-like object.</div><div class="ttdef"><b>Definition</b> <a href="functional_8hpp_source.html#l00249">functional.hpp:249</a></div></div>
 <div class="ttc" id="anamespaceloom_html_a5d80d16504269ce7b296cda56c29aab2"><div class="ttname"><a href="#a5d80d16504269ce7b296cda56c29aab2">loom::first</a></div><div class="ttdeci">constexpr fn::elem_fn&lt; 0 &gt; first</div><div class="ttdoc">Niebloid that always returns the first element of a tuple-like object.</div><div class="ttdef"><b>Definition</b> <a href="functional_8hpp_source.html#l00245">functional.hpp:245</a></div></div>
-<div class="ttc" id="anamespaceloom_html_add29dd6e92c0f22a48f4a8160aa08900"><div class="ttname"><a href="#add29dd6e92c0f22a48f4a8160aa08900">loom::array_cat</a></div><div class="ttdeci">constexpr auto array_cat(const std::array&lt; T, N1 &gt; &amp;first, const std::array&lt; T, N2 &gt; &amp;second, const Rest &amp;... rest) noexcept</div><div class="ttdoc">Concatenate arrays.</div><div class="ttdef"><b>Definition</b> <a href="tuple_8hpp_source.html#l00765">tuple.hpp:765</a></div></div>
+<div class="ttc" id="anamespaceloom_html_add29dd6e92c0f22a48f4a8160aa08900"><div class="ttname"><a href="#add29dd6e92c0f22a48f4a8160aa08900">loom::array_cat</a></div><div class="ttdeci">constexpr auto array_cat(const std::array&lt; T, N1 &gt; &amp;first, const std::array&lt; T, N2 &gt; &amp;second, const Rest &amp;... rest) noexcept</div><div class="ttdoc">Concatenate arrays.</div><div class="ttdef"><b>Definition</b> <a href="tuple_8hpp_source.html#l00792">tuple.hpp:792</a></div></div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -1807,15 +1808,15 @@ template&lt;typelist::List Types, typename Suite, typename... Args&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="benchmarks_2utils_8hpp_source.html#l00685">685</a> of file <a class="el" href="benchmarks_2utils_8hpp_source.html">utils.hpp</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  686</span>{</div>
-<div class="line"><span class="lineno">  687</span>    <a class="code hl_function" href="#acb5f31955a8ea225ffbf327138e29827">for_each</a>(<a class="code hl_function" href="group__Typelist.html#ga2ede23abeda98f0be7e117b958db625e">typelist::materialize_to_tuple</a>(types,</div>
-<div class="line"><span class="lineno">  688</span>                                            suite,</div>
-<div class="line"><span class="lineno">  689</span>                                            std::forward&lt;Args&gt;(args)...),</div>
-<div class="line"><span class="lineno">  690</span>             print_results);</div>
-<div class="line"><span class="lineno">  691</span>}</div>
+<p class="definition">Definition at line <a class="el" href="benchmarks_2utils_8hpp_source.html#l00706">706</a> of file <a class="el" href="benchmarks_2utils_8hpp_source.html">utils.hpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  707</span>{</div>
+<div class="line"><span class="lineno">  708</span>    <a class="code hl_function" href="#acb5f31955a8ea225ffbf327138e29827">for_each</a>(<a class="code hl_function" href="group__Typelist.html#ga2ede23abeda98f0be7e117b958db625e">typelist::materialize_to_tuple</a>(types,</div>
+<div class="line"><span class="lineno">  709</span>                                            suite,</div>
+<div class="line"><span class="lineno">  710</span>                                            std::forward&lt;Args&gt;(args)...),</div>
+<div class="line"><span class="lineno">  711</span>             print_results);</div>
+<div class="line"><span class="lineno">  712</span>}</div>
 <div class="ttc" id="agroup__Typelist_html_ga2ede23abeda98f0be7e117b958db625e"><div class="ttname"><a href="group__Typelist.html#ga2ede23abeda98f0be7e117b958db625e">loom::typelist::materialize_to_tuple</a></div><div class="ttdeci">constexpr decltype(auto) materialize_to_tuple(type_sequence&lt; Ts... &gt;, F &amp;&amp;f, Args &amp;&amp;... args) noexcept((... &amp;&amp;noexcept(f.template operator()&lt;Ts &gt;(std::forward&lt; Args &gt;(args)...))))</div><div class="ttdoc">Same as materialize_with, but infer actual tuple type.</div><div class="ttdef"><b>Definition</b> <a href="tmp_8hpp_source.html#l01182">tmp.hpp:1182</a></div></div>
-<div class="ttc" id="anamespaceloom_html_acb5f31955a8ea225ffbf327138e29827"><div class="ttname"><a href="#acb5f31955a8ea225ffbf327138e29827">loom::for_each</a></div><div class="ttdeci">constexpr void for_each(Tuple &amp;&amp;tuple, F &amp;&amp;f, Args &amp;&amp;... args) noexcept(noexcept(_FOR_EACH_EXPR))</div><div class="ttdoc">Invoke F on every element of tuple.</div><div class="ttdef"><b>Definition</b> <a href="tuple_8hpp_source.html#l00837">tuple.hpp:837</a></div></div>
+<div class="ttc" id="anamespaceloom_html_acb5f31955a8ea225ffbf327138e29827"><div class="ttname"><a href="#acb5f31955a8ea225ffbf327138e29827">loom::for_each</a></div><div class="ttdeci">constexpr void for_each(Tuple &amp;&amp;tuple, F &amp;&amp;f, Args &amp;&amp;... args) noexcept(noexcept(_FOR_EACH_EXPR))</div><div class="ttdoc">Invoke F on every element of tuple.</div><div class="ttdef"><b>Definition</b> <a href="tuple_8hpp_source.html#l00864">tuple.hpp:864</a></div></div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -2115,10 +2116,10 @@ template&lt;typename... Ts&gt; </div>
 
 <p>Make tuple of pairs (i, elem). </p>
 
-<p class="definition">Definition at line <a class="el" href="tuple_8hpp_source.html#l00737">737</a> of file <a class="el" href="tuple_8hpp_source.html">tuple.hpp</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  738</span>{</div>
-<div class="line"><span class="lineno">  739</span>    <span class="keywordflow">return</span> detail::enumerate_impl(tuple, std::index_sequence_for&lt;Ts...&gt;{});</div>
-<div class="line"><span class="lineno">  740</span>}</div>
+<p class="definition">Definition at line <a class="el" href="tuple_8hpp_source.html#l00764">764</a> of file <a class="el" href="tuple_8hpp_source.html">tuple.hpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  765</span>{</div>
+<div class="line"><span class="lineno">  766</span>    <span class="keywordflow">return</span> detail::enumerate_impl(tuple, std::index_sequence_for&lt;Ts...&gt;{});</div>
+<div class="line"><span class="lineno">  767</span>}</div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -2312,12 +2313,12 @@ template&lt;typename BinaryOp, typename Tuple&gt; </div>
 
 <p>Left-assotiative fold of a non-empty <code class="param">tuple</code>. </p>
 
-<p class="definition">Definition at line <a class="el" href="tuple_8hpp_source.html#l00728">728</a> of file <a class="el" href="tuple_8hpp_source.html">tuple.hpp</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  729</span>{</div>
-<div class="line"><span class="lineno">  730</span>    <span class="keywordflow">return</span> <a class="code hl_function" href="#a9a4db2308eed85be258c90d7289f46f9">loom::apply</a>([&amp;](<span class="keyword">const</span> <span class="keyword">auto</span>&amp;... args) { <span class="keywordflow">return</span> <a class="code hl_function" href="#a512e6c2f455e0c1b407758063844ed29">fold</a>(op, args...); },</div>
-<div class="line"><span class="lineno">  731</span>                        tuple);</div>
-<div class="line"><span class="lineno">  732</span>}</div>
-<div class="ttc" id="anamespaceloom_html_a9a4db2308eed85be258c90d7289f46f9"><div class="ttname"><a href="#a9a4db2308eed85be258c90d7289f46f9">loom::apply</a></div><div class="ttdeci">constexpr auto apply(F &amp;&amp;f, Tuple &amp;&amp;t)</div><div class="ttdoc">Drop-in substitute for std::apply with unique_tuple.</div><div class="ttdef"><b>Definition</b> <a href="tuple_8hpp_source.html#l00674">tuple.hpp:674</a></div></div>
+<p class="definition">Definition at line <a class="el" href="tuple_8hpp_source.html#l00755">755</a> of file <a class="el" href="tuple_8hpp_source.html">tuple.hpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  756</span>{</div>
+<div class="line"><span class="lineno">  757</span>    <span class="keywordflow">return</span> <a class="code hl_function" href="#a9a4db2308eed85be258c90d7289f46f9">loom::apply</a>([&amp;](<span class="keyword">const</span> <span class="keyword">auto</span>&amp;... args) { <span class="keywordflow">return</span> <a class="code hl_function" href="#a512e6c2f455e0c1b407758063844ed29">fold</a>(op, args...); },</div>
+<div class="line"><span class="lineno">  758</span>                        tuple);</div>
+<div class="line"><span class="lineno">  759</span>}</div>
+<div class="ttc" id="anamespaceloom_html_a9a4db2308eed85be258c90d7289f46f9"><div class="ttname"><a href="#a9a4db2308eed85be258c90d7289f46f9">loom::apply</a></div><div class="ttdeci">constexpr auto apply(F &amp;&amp;f, Tuple &amp;&amp;t)</div><div class="ttdoc">Drop-in substitute for std::apply with unique_tuple.</div><div class="ttdef"><b>Definition</b> <a href="tuple_8hpp_source.html#l00701">tuple.hpp:701</a></div></div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -2357,12 +2358,12 @@ template&lt;typename BinaryOp, typename Tuple, typename T&gt; </div>
 
 <p>Left-assotiative fold of a <code class="param">tuple</code>. </p>
 
-<p class="definition">Definition at line <a class="el" href="tuple_8hpp_source.html#l00718">718</a> of file <a class="el" href="tuple_8hpp_source.html">tuple.hpp</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  719</span>{</div>
-<div class="line"><span class="lineno">  720</span>    <span class="keywordflow">return</span> <a class="code hl_function" href="#a9a4db2308eed85be258c90d7289f46f9">loom::apply</a>([&amp;](<span class="keyword">const</span> <span class="keyword">auto</span>&amp;... args)</div>
-<div class="line"><span class="lineno">  721</span>                        { <span class="keywordflow">return</span> <a class="code hl_function" href="#a512e6c2f455e0c1b407758063844ed29">fold</a>(op, init, args...); },</div>
-<div class="line"><span class="lineno">  722</span>                        tuple);</div>
-<div class="line"><span class="lineno">  723</span>}</div>
+<p class="definition">Definition at line <a class="el" href="tuple_8hpp_source.html#l00745">745</a> of file <a class="el" href="tuple_8hpp_source.html">tuple.hpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  746</span>{</div>
+<div class="line"><span class="lineno">  747</span>    <span class="keywordflow">return</span> <a class="code hl_function" href="#a9a4db2308eed85be258c90d7289f46f9">loom::apply</a>([&amp;](<span class="keyword">const</span> <span class="keyword">auto</span>&amp;... args)</div>
+<div class="line"><span class="lineno">  748</span>                        { <span class="keywordflow">return</span> <a class="code hl_function" href="#a512e6c2f455e0c1b407758063844ed29">fold</a>(op, init, args...); },</div>
+<div class="line"><span class="lineno">  749</span>                        tuple);</div>
+<div class="line"><span class="lineno">  750</span>}</div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -2402,10 +2403,10 @@ template&lt;typename Tuple, typename F, typename... Args&gt; </div>
 
 <p>Invoke <code class="param">F</code> on every element of <code class="param">tuple</code>. </p>
 
-<p class="definition">Definition at line <a class="el" href="tuple_8hpp_source.html#l00837">837</a> of file <a class="el" href="tuple_8hpp_source.html">tuple.hpp</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  840</span>{</div>
-<div class="line"><span class="lineno">  841</span>    _FOR_EACH_EXPR;</div>
-<div class="line"><span class="lineno">  842</span>}</div>
+<p class="definition">Definition at line <a class="el" href="tuple_8hpp_source.html#l00864">864</a> of file <a class="el" href="tuple_8hpp_source.html">tuple.hpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  867</span>{</div>
+<div class="line"><span class="lineno">  868</span>    _FOR_EACH_EXPR;</div>
+<div class="line"><span class="lineno">  869</span>}</div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -2546,15 +2547,15 @@ template&lt;size_t N, typename G, typename... Args&gt; </div>
 
 <p>Make an array of size <code class="param">N</code> consisting of elements made by applying <code class="param">g</code> to <code class="param">args</code>. </p>
 
-<p class="definition">Definition at line <a class="el" href="tuple_8hpp_source.html#l00808">808</a> of file <a class="el" href="tuple_8hpp_source.html">tuple.hpp</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  809</span>{</div>
-<div class="line"><span class="lineno">  810</span>    std::array&lt;std::invoke_result_t&lt;G, Args...&gt;, N&gt; ret{};</div>
-<div class="line"><span class="lineno">  811</span> </div>
-<div class="line"><span class="lineno">  812</span>    <span class="keywordflow">for</span>(<span class="keyword">auto</span>&amp; v: ret)</div>
-<div class="line"><span class="lineno">  813</span>        v = std::invoke(std::forward&lt;G&gt;(g), std::forward&lt;Args&gt;(args)...);</div>
-<div class="line"><span class="lineno">  814</span> </div>
-<div class="line"><span class="lineno">  815</span>    <span class="keywordflow">return</span> ret;</div>
-<div class="line"><span class="lineno">  816</span>}</div>
+<p class="definition">Definition at line <a class="el" href="tuple_8hpp_source.html#l00835">835</a> of file <a class="el" href="tuple_8hpp_source.html">tuple.hpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  836</span>{</div>
+<div class="line"><span class="lineno">  837</span>    std::array&lt;std::invoke_result_t&lt;G, Args...&gt;, N&gt; ret{};</div>
+<div class="line"><span class="lineno">  838</span> </div>
+<div class="line"><span class="lineno">  839</span>    <span class="keywordflow">for</span>(<span class="keyword">auto</span>&amp; v: ret)</div>
+<div class="line"><span class="lineno">  840</span>        v = std::invoke(std::forward&lt;G&gt;(g), std::forward&lt;Args&gt;(args)...);</div>
+<div class="line"><span class="lineno">  841</span> </div>
+<div class="line"><span class="lineno">  842</span>    <span class="keywordflow">return</span> ret;</div>
+<div class="line"><span class="lineno">  843</span>}</div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -3783,17 +3784,17 @@ template&lt;typename F, typename ValOrTuple, typename... Args&gt; </div>
 
 <p>Either invoke <code class="param">f</code> with each element of tuple <code class="param">mt</code> or invoke <code class="param">f</code> with <code class="param">mt</code> itself. </p>
 
-<p class="definition">Definition at line <a class="el" href="tuple_8hpp_source.html#l00904">904</a> of file <a class="el" href="tuple_8hpp_source.html">tuple.hpp</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  905</span>{</div>
-<div class="line"><span class="lineno">  906</span>    <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(is_foreachable_v&lt;F, std::remove_cvref_t&lt;ValOrTuple&gt;, Args...&gt;)</div>
-<div class="line"><span class="lineno">  907</span>        <a class="code hl_function" href="#acb5f31955a8ea225ffbf327138e29827">for_each</a>(std::forward&lt;ValOrTuple&gt;(mt),</div>
-<div class="line"><span class="lineno">  908</span>                 std::forward&lt;F&gt;(f),</div>
-<div class="line"><span class="lineno">  909</span>                 std::forward&lt;Args&gt;(args)...);</div>
-<div class="line"><span class="lineno">  910</span>    <span class="keywordflow">else</span></div>
-<div class="line"><span class="lineno">  911</span>        std::invoke(std::forward&lt;F&gt;(f),</div>
-<div class="line"><span class="lineno">  912</span>                    std::forward&lt;ValOrTuple&gt;(mt),</div>
-<div class="line"><span class="lineno">  913</span>                    std::forward&lt;Args&gt;(args)...);</div>
-<div class="line"><span class="lineno">  914</span>}</div>
+<p class="definition">Definition at line <a class="el" href="tuple_8hpp_source.html#l00931">931</a> of file <a class="el" href="tuple_8hpp_source.html">tuple.hpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  932</span>{</div>
+<div class="line"><span class="lineno">  933</span>    <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(is_foreachable_v&lt;F, ValOrTuple, Args...&gt;)</div>
+<div class="line"><span class="lineno">  934</span>        <a class="code hl_function" href="#acb5f31955a8ea225ffbf327138e29827">for_each</a>(std::forward&lt;ValOrTuple&gt;(mt),</div>
+<div class="line"><span class="lineno">  935</span>                 std::forward&lt;F&gt;(f),</div>
+<div class="line"><span class="lineno">  936</span>                 std::forward&lt;Args&gt;(args)...);</div>
+<div class="line"><span class="lineno">  937</span>    <span class="keywordflow">else</span></div>
+<div class="line"><span class="lineno">  938</span>        std::invoke(std::forward&lt;F&gt;(f),</div>
+<div class="line"><span class="lineno">  939</span>                    std::forward&lt;ValOrTuple&gt;(mt),</div>
+<div class="line"><span class="lineno">  940</span>                    std::forward&lt;Args&gt;(args)...);</div>
+<div class="line"><span class="lineno">  941</span>}</div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -3828,15 +3829,15 @@ template&lt;template&lt; typename... &gt; typename ResultTuple = std::tuple, typ
 
 <p>Map elements of tuple <code class="param">mt</code> with <code class="param">f</code> if possible, otherwise invoke <code class="param">f</code> with <code class="param">mt</code> directly. </p>
 
-<p class="definition">Definition at line <a class="el" href="tuple_8hpp_source.html#l00891">891</a> of file <a class="el" href="tuple_8hpp_source.html">tuple.hpp</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  892</span>{</div>
-<div class="line"><span class="lineno">  893</span>    <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(is_mappable_v&lt;F, std::remove_cvref_t&lt;ValOrTuple&gt;&gt;)</div>
-<div class="line"><span class="lineno">  894</span>        <span class="keywordflow">return</span> <a class="code hl_function" href="#ae3e7ca326faa9bf507d3d6a48dece2d7">map_tuple&lt;ResultTuple&gt;</a>(std::forward&lt;ValOrTuple&gt;(mt),</div>
-<div class="line"><span class="lineno">  895</span>                                      std::forward&lt;F&gt;(f));</div>
-<div class="line"><span class="lineno">  896</span>    <span class="keywordflow">else</span></div>
-<div class="line"><span class="lineno">  897</span>        <span class="keywordflow">return</span> std::invoke(std::forward&lt;F&gt;(f), std::forward&lt;ValOrTuple&gt;(mt));</div>
-<div class="line"><span class="lineno">  898</span>}</div>
-<div class="ttc" id="anamespaceloom_html_ae3e7ca326faa9bf507d3d6a48dece2d7"><div class="ttname"><a href="#ae3e7ca326faa9bf507d3d6a48dece2d7">loom::map_tuple</a></div><div class="ttdeci">constexpr decltype(auto) map_tuple(InputTuple &amp;&amp;tuple, UnaryOp &amp;&amp;op)</div><div class="ttdoc">Apply op to every element of tuple and return result as a tuple.</div><div class="ttdef"><b>Definition</b> <a href="tuple_8hpp_source.html#l00692">tuple.hpp:692</a></div></div>
+<p class="definition">Definition at line <a class="el" href="tuple_8hpp_source.html#l00918">918</a> of file <a class="el" href="tuple_8hpp_source.html">tuple.hpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  919</span>{</div>
+<div class="line"><span class="lineno">  920</span>    <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(is_mappable_v&lt;F, std::remove_cvref_t&lt;ValOrTuple&gt;&gt;)</div>
+<div class="line"><span class="lineno">  921</span>        <span class="keywordflow">return</span> <a class="code hl_function" href="#ae3e7ca326faa9bf507d3d6a48dece2d7">map_tuple&lt;ResultTuple&gt;</a>(std::forward&lt;ValOrTuple&gt;(mt),</div>
+<div class="line"><span class="lineno">  922</span>                                      std::forward&lt;F&gt;(f));</div>
+<div class="line"><span class="lineno">  923</span>    <span class="keywordflow">else</span></div>
+<div class="line"><span class="lineno">  924</span>        <span class="keywordflow">return</span> std::invoke(std::forward&lt;F&gt;(f), std::forward&lt;ValOrTuple&gt;(mt));</div>
+<div class="line"><span class="lineno">  925</span>}</div>
+<div class="ttc" id="anamespaceloom_html_ae3e7ca326faa9bf507d3d6a48dece2d7"><div class="ttname"><a href="#ae3e7ca326faa9bf507d3d6a48dece2d7">loom::map_tuple</a></div><div class="ttdeci">constexpr decltype(auto) map_tuple(InputTuple &amp;&amp;tuple, UnaryOp &amp;&amp;op)</div><div class="ttdoc">Apply op to every element of tuple and return result as a tuple.</div><div class="ttdef"><b>Definition</b> <a href="tuple_8hpp_source.html#l00719">tuple.hpp:719</a></div></div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -3871,13 +3872,13 @@ template&lt;typename F, typename ValOrTuple&gt; </div>
 
 <p>Apply <code class="param">f</code> to elements of <code class="param">mt</code> if <code class="param">mt</code> is a tuple and application is possible, otherwise invoke <code class="param">f</code> with <code class="param">mt</code> directly. </p>
 
-<p class="definition">Definition at line <a class="el" href="tuple_8hpp_source.html#l00877">877</a> of file <a class="el" href="tuple_8hpp_source.html">tuple.hpp</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  878</span>{</div>
-<div class="line"><span class="lineno">  879</span>    <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(is_applicable_v&lt;F, std::remove_cvref_t&lt;ValOrTuple&gt;&gt;)</div>
-<div class="line"><span class="lineno">  880</span>        <span class="keywordflow">return</span> <a class="code hl_function" href="#a9a4db2308eed85be258c90d7289f46f9">loom::apply</a>(std::forward&lt;F&gt;(f), std::forward&lt;ValOrTuple&gt;(mt));</div>
-<div class="line"><span class="lineno">  881</span>    <span class="keywordflow">else</span></div>
-<div class="line"><span class="lineno">  882</span>        <span class="keywordflow">return</span> std::invoke(std::forward&lt;F&gt;(f), std::forward&lt;ValOrTuple&gt;(mt));</div>
-<div class="line"><span class="lineno">  883</span>}</div>
+<p class="definition">Definition at line <a class="el" href="tuple_8hpp_source.html#l00904">904</a> of file <a class="el" href="tuple_8hpp_source.html">tuple.hpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  905</span>{</div>
+<div class="line"><span class="lineno">  906</span>    <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(is_applicable_v&lt;F, std::remove_cvref_t&lt;ValOrTuple&gt;&gt;)</div>
+<div class="line"><span class="lineno">  907</span>        <span class="keywordflow">return</span> <a class="code hl_function" href="#a9a4db2308eed85be258c90d7289f46f9">loom::apply</a>(std::forward&lt;F&gt;(f), std::forward&lt;ValOrTuple&gt;(mt));</div>
+<div class="line"><span class="lineno">  908</span>    <span class="keywordflow">else</span></div>
+<div class="line"><span class="lineno">  909</span>        <span class="keywordflow">return</span> std::invoke(std::forward&lt;F&gt;(f), std::forward&lt;ValOrTuple&gt;(mt));</div>
+<div class="line"><span class="lineno">  910</span>}</div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -4247,15 +4248,15 @@ template&lt;typename R, typename F, typename... Args, typename Tuple&gt; </div>
 
 <p>Invoke <code class="param">f</code> with every element of tuple <code class="param">t</code> and <code class="param">args</code> and collect results. </p>
 
-<p class="definition">Definition at line <a class="el" href="tuple_8hpp_source.html#l00705">705</a> of file <a class="el" href="tuple_8hpp_source.html">tuple.hpp</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  706</span>{</div>
-<div class="line"><span class="lineno">  707</span>    <span class="keywordflow">return</span> detail::map_impl&lt;R&gt;(</div>
-<div class="line"><span class="lineno">  708</span>        std::forward&lt;F&gt;(f),</div>
-<div class="line"><span class="lineno">  709</span>        std::forward&lt;Tuple&gt;(t),</div>
-<div class="line"><span class="lineno">  710</span>        std::make_index_sequence&lt;</div>
-<div class="line"><span class="lineno">  711</span>            std::tuple_size_v&lt;std::remove_cvref_t&lt;Tuple&gt;&gt;&gt;{},</div>
-<div class="line"><span class="lineno">  712</span>        std::forward&lt;Args&gt;(args)...);</div>
-<div class="line"><span class="lineno">  713</span>}</div>
+<p class="definition">Definition at line <a class="el" href="tuple_8hpp_source.html#l00732">732</a> of file <a class="el" href="tuple_8hpp_source.html">tuple.hpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  733</span>{</div>
+<div class="line"><span class="lineno">  734</span>    <span class="keywordflow">return</span> detail::map_impl&lt;R&gt;(</div>
+<div class="line"><span class="lineno">  735</span>        std::forward&lt;F&gt;(f),</div>
+<div class="line"><span class="lineno">  736</span>        std::forward&lt;Tuple&gt;(t),</div>
+<div class="line"><span class="lineno">  737</span>        std::make_index_sequence&lt;</div>
+<div class="line"><span class="lineno">  738</span>            std::tuple_size_v&lt;std::remove_cvref_t&lt;Tuple&gt;&gt;&gt;{},</div>
+<div class="line"><span class="lineno">  739</span>        std::forward&lt;Args&gt;(args)...);</div>
+<div class="line"><span class="lineno">  740</span>}</div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -4290,14 +4291,14 @@ template&lt;template&lt; typename... &gt; typename ResultTuple = std::tuple, typ
 
 <p>Apply <code class="param">op</code> to every element of <code class="param">tuple</code> and return result as a tuple. </p>
 
-<p class="definition">Definition at line <a class="el" href="tuple_8hpp_source.html#l00692">692</a> of file <a class="el" href="tuple_8hpp_source.html">tuple.hpp</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  693</span>{</div>
-<div class="line"><span class="lineno">  694</span>    <span class="keywordflow">return</span> <a class="code hl_function" href="#a9a4db2308eed85be258c90d7289f46f9">loom::apply</a>(</div>
-<div class="line"><span class="lineno">  695</span>        [op = std::move(op)]&lt;<span class="keyword">typename</span>... Ts&gt;(</div>
-<div class="line"><span class="lineno">  696</span>            Ts&amp;&amp;... args) -&gt; ResultTuple&lt;std::invoke_result_t&lt;UnaryOp, Ts&gt;...&gt;</div>
-<div class="line"><span class="lineno">  697</span>        { <span class="keywordflow">return</span> {std::invoke(op, std::forward&lt;Ts&gt;(args))...}; },</div>
-<div class="line"><span class="lineno">  698</span>        std::forward&lt;InputTuple&gt;(tuple));</div>
-<div class="line"><span class="lineno">  699</span>}</div>
+<p class="definition">Definition at line <a class="el" href="tuple_8hpp_source.html#l00719">719</a> of file <a class="el" href="tuple_8hpp_source.html">tuple.hpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  720</span>{</div>
+<div class="line"><span class="lineno">  721</span>    <span class="keywordflow">return</span> <a class="code hl_function" href="#a9a4db2308eed85be258c90d7289f46f9">loom::apply</a>(</div>
+<div class="line"><span class="lineno">  722</span>        [op = std::move(op)]&lt;<span class="keyword">typename</span>... Ts&gt;(</div>
+<div class="line"><span class="lineno">  723</span>            Ts&amp;&amp;... args) -&gt; ResultTuple&lt;std::invoke_result_t&lt;UnaryOp, Ts&gt;...&gt;</div>
+<div class="line"><span class="lineno">  724</span>        { <span class="keywordflow">return</span> {std::invoke(op, std::forward&lt;Ts&gt;(args))...}; },</div>
+<div class="line"><span class="lineno">  725</span>        std::forward&lt;InputTuple&gt;(tuple));</div>
+<div class="line"><span class="lineno">  726</span>}</div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -5199,15 +5200,15 @@ template&lt;std::size_t N, typename T&gt; </div>
 
 <p>Create std::array of size <code class="param">N</code> consisting only of values <code class="param">value</code>. </p>
 
-<p class="definition">Definition at line <a class="el" href="tuple_8hpp_source.html#l00795">795</a> of file <a class="el" href="tuple_8hpp_source.html">tuple.hpp</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  796</span>{</div>
-<div class="line"><span class="lineno">  797</span>    <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(N == 1)</div>
-<div class="line"><span class="lineno">  798</span>        <span class="keywordflow">return</span> std::array&lt;T, 1&gt;{value};</div>
-<div class="line"><span class="lineno">  799</span>    <span class="keywordflow">else</span></div>
-<div class="line"><span class="lineno">  800</span>        <span class="keywordflow">return</span> <a class="code hl_function" href="#add29dd6e92c0f22a48f4a8160aa08900">array_cat</a>(std::array&lt;T, 1&gt;{value},</div>
-<div class="line"><span class="lineno">  801</span>                         <a class="code hl_function" href="#a889b9af8cfe4294aa009815af4aef50a">repeat_to_array</a>&lt;(N - 1)&gt;(value));</div>
-<div class="line"><span class="lineno">  802</span>}</div>
-<div class="ttc" id="anamespaceloom_html_a889b9af8cfe4294aa009815af4aef50a"><div class="ttname"><a href="#a889b9af8cfe4294aa009815af4aef50a">loom::repeat_to_array</a></div><div class="ttdeci">constexpr auto repeat_to_array(const T &amp;value) noexcept</div><div class="ttdoc">Create std::array of size N consisting only of values value.</div><div class="ttdef"><b>Definition</b> <a href="tuple_8hpp_source.html#l00795">tuple.hpp:795</a></div></div>
+<p class="definition">Definition at line <a class="el" href="tuple_8hpp_source.html#l00822">822</a> of file <a class="el" href="tuple_8hpp_source.html">tuple.hpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  823</span>{</div>
+<div class="line"><span class="lineno">  824</span>    <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(N == 1)</div>
+<div class="line"><span class="lineno">  825</span>        <span class="keywordflow">return</span> std::array&lt;T, 1&gt;{value};</div>
+<div class="line"><span class="lineno">  826</span>    <span class="keywordflow">else</span></div>
+<div class="line"><span class="lineno">  827</span>        <span class="keywordflow">return</span> <a class="code hl_function" href="#add29dd6e92c0f22a48f4a8160aa08900">array_cat</a>(std::array&lt;T, 1&gt;{value},</div>
+<div class="line"><span class="lineno">  828</span>                         <a class="code hl_function" href="#a889b9af8cfe4294aa009815af4aef50a">repeat_to_array</a>&lt;(N - 1)&gt;(value));</div>
+<div class="line"><span class="lineno">  829</span>}</div>
+<div class="ttc" id="anamespaceloom_html_a889b9af8cfe4294aa009815af4aef50a"><div class="ttname"><a href="#a889b9af8cfe4294aa009815af4aef50a">loom::repeat_to_array</a></div><div class="ttdeci">constexpr auto repeat_to_array(const T &amp;value) noexcept</div><div class="ttdoc">Create std::array of size N consisting only of values value.</div><div class="ttdef"><b>Definition</b> <a href="tuple_8hpp_source.html#l00822">tuple.hpp:822</a></div></div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -5238,15 +5239,15 @@ template&lt;std::size_t N, typename T&gt; </div>
 
 <p>Create an std::tuple of size <code class="param">N</code> consisting only of values <code class="param">value</code>. </p>
 
-<p class="definition">Definition at line <a class="el" href="tuple_8hpp_source.html#l00783">783</a> of file <a class="el" href="tuple_8hpp_source.html">tuple.hpp</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  784</span>{</div>
-<div class="line"><span class="lineno">  785</span>    <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(N == 1)</div>
-<div class="line"><span class="lineno">  786</span>        <span class="keywordflow">return</span> std::tuple{value};</div>
-<div class="line"><span class="lineno">  787</span>    <span class="keywordflow">else</span></div>
-<div class="line"><span class="lineno">  788</span>        <span class="keywordflow">return</span> std::tuple_cat(std::tuple{value},</div>
-<div class="line"><span class="lineno">  789</span>                              <a class="code hl_function" href="#a98eedd559f6205cf9d9c2f88cd1c1057">repeat_to_tuple</a>&lt;(N - 1)&gt;(value));</div>
-<div class="line"><span class="lineno">  790</span>}</div>
-<div class="ttc" id="anamespaceloom_html_a98eedd559f6205cf9d9c2f88cd1c1057"><div class="ttname"><a href="#a98eedd559f6205cf9d9c2f88cd1c1057">loom::repeat_to_tuple</a></div><div class="ttdeci">constexpr auto repeat_to_tuple(const T &amp;value) noexcept</div><div class="ttdoc">Create an std::tuple of size N consisting only of values value.</div><div class="ttdef"><b>Definition</b> <a href="tuple_8hpp_source.html#l00783">tuple.hpp:783</a></div></div>
+<p class="definition">Definition at line <a class="el" href="tuple_8hpp_source.html#l00810">810</a> of file <a class="el" href="tuple_8hpp_source.html">tuple.hpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  811</span>{</div>
+<div class="line"><span class="lineno">  812</span>    <span class="keywordflow">if</span> <span class="keyword">constexpr</span>(N == 1)</div>
+<div class="line"><span class="lineno">  813</span>        <span class="keywordflow">return</span> std::tuple{value};</div>
+<div class="line"><span class="lineno">  814</span>    <span class="keywordflow">else</span></div>
+<div class="line"><span class="lineno">  815</span>        <span class="keywordflow">return</span> std::tuple_cat(std::tuple{value},</div>
+<div class="line"><span class="lineno">  816</span>                              <a class="code hl_function" href="#a98eedd559f6205cf9d9c2f88cd1c1057">repeat_to_tuple</a>&lt;(N - 1)&gt;(value));</div>
+<div class="line"><span class="lineno">  817</span>}</div>
+<div class="ttc" id="anamespaceloom_html_a98eedd559f6205cf9d9c2f88cd1c1057"><div class="ttname"><a href="#a98eedd559f6205cf9d9c2f88cd1c1057">loom::repeat_to_tuple</a></div><div class="ttdeci">constexpr auto repeat_to_tuple(const T &amp;value) noexcept</div><div class="ttdoc">Create an std::tuple of size N consisting only of values value.</div><div class="ttdef"><b>Definition</b> <a href="tuple_8hpp_source.html#l00810">tuple.hpp:810</a></div></div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -6173,13 +6174,13 @@ template&lt;template&lt; typename... &gt; typename Tuple, typename T, typename..
 
 <p>Convert tuple to array. </p>
 
-<p class="definition">Definition at line <a class="el" href="tuple_8hpp_source.html#l00933">933</a> of file <a class="el" href="tuple_8hpp_source.html">tuple.hpp</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  934</span>{</div>
-<div class="line"><span class="lineno">  935</span>    <span class="keywordflow">return</span> std::apply(</div>
-<div class="line"><span class="lineno">  936</span>        [](<span class="keyword">const</span> <span class="keyword">auto</span>... vs) <span class="keyword">constexpr</span> <span class="keyword">noexcept</span></div>
-<div class="line"><span class="lineno">  937</span>        -&gt; std::array&lt;T, <span class="keyword">sizeof</span>...(Ts) + 1&gt; { <span class="keywordflow">return</span> {vs...}; },</div>
-<div class="line"><span class="lineno">  938</span>        t);</div>
-<div class="line"><span class="lineno">  939</span>}</div>
+<p class="definition">Definition at line <a class="el" href="tuple_8hpp_source.html#l00960">960</a> of file <a class="el" href="tuple_8hpp_source.html">tuple.hpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  961</span>{</div>
+<div class="line"><span class="lineno">  962</span>    <span class="keywordflow">return</span> std::apply(</div>
+<div class="line"><span class="lineno">  963</span>        [](<span class="keyword">const</span> <span class="keyword">auto</span>... vs) <span class="keyword">constexpr</span> <span class="keyword">noexcept</span></div>
+<div class="line"><span class="lineno">  964</span>        -&gt; std::array&lt;T, <span class="keyword">sizeof</span>...(Ts) + 1&gt; { <span class="keywordflow">return</span> {vs...}; },</div>
+<div class="line"><span class="lineno">  965</span>        t);</div>
+<div class="line"><span class="lineno">  966</span>}</div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -6233,13 +6234,13 @@ template&lt;std::unsigned_integral I, typename Visitor, typename Tuple, typename
   </dd>
 </dl>
 
-<p class="definition">Definition at line <a class="el" href="tuple_8hpp_source.html#l00754">754</a> of file <a class="el" href="tuple_8hpp_source.html">tuple.hpp</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  755</span>{</div>
-<div class="line"><span class="lineno">  756</span>    <span class="keywordflow">return</span> detail::visit_at_impl&lt;I, 0&gt;(i,</div>
-<div class="line"><span class="lineno">  757</span>                                       std::forward&lt;Visitor&gt;(visitor),</div>
-<div class="line"><span class="lineno">  758</span>                                       std::forward&lt;Tuple&gt;(tuple),</div>
-<div class="line"><span class="lineno">  759</span>                                       std::forward&lt;Default&gt;(def));</div>
-<div class="line"><span class="lineno">  760</span>}</div>
+<p class="definition">Definition at line <a class="el" href="tuple_8hpp_source.html#l00781">781</a> of file <a class="el" href="tuple_8hpp_source.html">tuple.hpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  782</span>{</div>
+<div class="line"><span class="lineno">  783</span>    <span class="keywordflow">return</span> detail::visit_at_impl&lt;I, 0&gt;(i,</div>
+<div class="line"><span class="lineno">  784</span>                                       std::forward&lt;Visitor&gt;(visitor),</div>
+<div class="line"><span class="lineno">  785</span>                                       std::forward&lt;Tuple&gt;(tuple),</div>
+<div class="line"><span class="lineno">  786</span>                                       std::forward&lt;Default&gt;(def));</div>
+<div class="line"><span class="lineno">  787</span>}</div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -6313,13 +6314,13 @@ template&lt;typename Tuple, typename... Rest&gt; </div>
 
 <p>Zip tuples of equal sizes. </p>
 
-<p class="definition">Definition at line <a class="el" href="tuple_8hpp_source.html#l00864">864</a> of file <a class="el" href="tuple_8hpp_source.html">tuple.hpp</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  865</span>{</div>
-<div class="line"><span class="lineno">  866</span>    <span class="keywordflow">return</span> detail::zip_tuples_impl(</div>
-<div class="line"><span class="lineno">  867</span>        std::make_index_sequence&lt;std::tuple_size_v&lt;Tuple&gt;&gt;{},</div>
-<div class="line"><span class="lineno">  868</span>        tuple,</div>
-<div class="line"><span class="lineno">  869</span>        tuples...);</div>
-<div class="line"><span class="lineno">  870</span>}</div>
+<p class="definition">Definition at line <a class="el" href="tuple_8hpp_source.html#l00891">891</a> of file <a class="el" href="tuple_8hpp_source.html">tuple.hpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  892</span>{</div>
+<div class="line"><span class="lineno">  893</span>    <span class="keywordflow">return</span> detail::zip_tuples_impl(</div>
+<div class="line"><span class="lineno">  894</span>        std::make_index_sequence&lt;std::tuple_size_v&lt;Tuple&gt;&gt;{},</div>
+<div class="line"><span class="lineno">  895</span>        tuple,</div>
+<div class="line"><span class="lineno">  896</span>        tuples...);</div>
+<div class="line"><span class="lineno">  897</span>}</div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -6359,10 +6360,10 @@ template&lt;typename F, typename Tuple, typename... Rest&gt; </div>
 
 <p>Invoke <code class="param">F</code> on every correspondent element of <code class="param">tuple</code> and <code class="param">tuples</code>. </p>
 
-<p class="definition">Definition at line <a class="el" href="tuple_8hpp_source.html#l00849">849</a> of file <a class="el" href="tuple_8hpp_source.html">tuple.hpp</a>.</p>
-<div class="fragment"><div class="line"><span class="lineno">  852</span>{</div>
-<div class="line"><span class="lineno">  853</span>    _ZIP_WITH_FOR_EACH_EXPR;</div>
-<div class="line"><span class="lineno">  854</span>}</div>
+<p class="definition">Definition at line <a class="el" href="tuple_8hpp_source.html#l00876">876</a> of file <a class="el" href="tuple_8hpp_source.html">tuple.hpp</a>.</p>
+<div class="fragment"><div class="line"><span class="lineno">  879</span>{</div>
+<div class="line"><span class="lineno">  880</span>    _ZIP_WITH_FOR_EACH_EXPR;</div>
+<div class="line"><span class="lineno">  881</span>}</div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -6387,7 +6388,7 @@ template&lt;typename F, typename Tuple, typename... Rest&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="debug_8hpp_source.html#l00060">60</a> of file <a class="el" href="debug_8hpp_source.html">debug.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="debug_8hpp_source.html#l00061">61</a> of file <a class="el" href="debug_8hpp_source.html">debug.hpp</a>.</p>
 
 </div>
 </div>
@@ -6544,6 +6545,30 @@ template&lt;typename T&gt; </div>
 
 </div>
 </div>
+<a id="a27aa747797e1960aa8417842cfd1ee89" name="a27aa747797e1960aa8417842cfd1ee89"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a27aa747797e1960aa8417842cfd1ee89">&#9670;&#160;</a></span>dno</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">DNO loom::dno</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel constexpr">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">Definition at line <a class="el" href="benchmarks_2utils_8hpp_source.html#l00184">184</a> of file <a class="el" href="benchmarks_2utils_8hpp_source.html">utils.hpp</a>.</p>
+
+</div>
+</div>
 <a id="ab590bedb0941c196b12986a375b94ed5" name="ab590bedb0941c196b12986a375b94ed5"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ab590bedb0941c196b12986a375b94ed5">&#9670;&#160;</a></span>dynamic_size</h2>
 
@@ -6668,7 +6693,7 @@ template&lt;std::size_t I&gt; </div>
 
 <p>Always asserts if called. </p>
 
-<p class="definition">Definition at line <a class="el" href="debug_8hpp_source.html#l00054">54</a> of file <a class="el" href="debug_8hpp_source.html">debug.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="debug_8hpp_source.html#l00055">55</a> of file <a class="el" href="debug_8hpp_source.html">debug.hpp</a>.</p>
 
 </div>
 </div>
@@ -6699,7 +6724,7 @@ template&lt;typename F, typename R, typename T&gt; </div>
 <div class="line">                            std::remove_cvref_t&lt;T&gt;,</div>
 <div class="line">                            std::is_invocable_r&gt;::value</div>
 </div><!-- fragment -->
-<p class="definition">Definition at line <a class="el" href="tuple_8hpp_source.html#l00539">539</a> of file <a class="el" href="tuple_8hpp_source.html">tuple.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="tuple_8hpp_source.html#l00566">566</a> of file <a class="el" href="tuple_8hpp_source.html">tuple.hpp</a>.</p>
 
 </div>
 </div>
@@ -6727,7 +6752,7 @@ template&lt;typename F, typename T&gt; </div>
 <b>Initial value:</b><div class="fragment"><div class="line">                                  = detail::</div>
 <div class="line">is_applicable_mod&lt;F, std::remove_cvref_t&lt;T&gt;, std::is_invocable&gt;::value</div>
 </div><!-- fragment -->
-<p class="definition">Definition at line <a class="el" href="tuple_8hpp_source.html#l00525">525</a> of file <a class="el" href="tuple_8hpp_source.html">tuple.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="tuple_8hpp_source.html#l00552">552</a> of file <a class="el" href="tuple_8hpp_source.html">tuple.hpp</a>.</p>
 
 </div>
 </div>
@@ -6755,7 +6780,7 @@ template&lt;typename F, typename T, typename... Args&gt; </div>
 <b>Initial value:</b><div class="fragment"><div class="line">                                   =</div>
 <div class="line">detail::is_foreachable&lt;F, T, Args...&gt;::value</div>
 </div><!-- fragment -->
-<p class="definition">Definition at line <a class="el" href="tuple_8hpp_source.html#l00561">561</a> of file <a class="el" href="tuple_8hpp_source.html">tuple.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="tuple_8hpp_source.html#l00588">588</a> of file <a class="el" href="tuple_8hpp_source.html">tuple.hpp</a>.</p>
 
 </div>
 </div>
@@ -6781,7 +6806,7 @@ template&lt;typename F, typename T, typename... Args&gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="tuple_8hpp_source.html#l00558">558</a> of file <a class="el" href="tuple_8hpp_source.html">tuple.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="tuple_8hpp_source.html#l00585">585</a> of file <a class="el" href="tuple_8hpp_source.html">tuple.hpp</a>.</p>
 
 </div>
 </div>
@@ -6812,7 +6837,7 @@ template&lt;typename F, typename R, typename T&gt; </div>
 <div class="line">                            std::remove_cvref_t&lt;T&gt;,</div>
 <div class="line">                            std::is_nothrow_invocable_r&gt;::value</div>
 </div><!-- fragment -->
-<p class="definition">Definition at line <a class="el" href="tuple_8hpp_source.html#l00546">546</a> of file <a class="el" href="tuple_8hpp_source.html">tuple.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="tuple_8hpp_source.html#l00573">573</a> of file <a class="el" href="tuple_8hpp_source.html">tuple.hpp</a>.</p>
 
 </div>
 </div>
@@ -6842,7 +6867,7 @@ template&lt;typename F, typename T&gt; </div>
 <div class="line">                          std::remove_cvref_t&lt;T&gt;,</div>
 <div class="line">                          std::is_nothrow_invocable&gt;::value</div>
 </div><!-- fragment -->
-<p class="definition">Definition at line <a class="el" href="tuple_8hpp_source.html#l00529">529</a> of file <a class="el" href="tuple_8hpp_source.html">tuple.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="tuple_8hpp_source.html#l00556">556</a> of file <a class="el" href="tuple_8hpp_source.html">tuple.hpp</a>.</p>
 
 </div>
 </div>
@@ -6871,7 +6896,7 @@ template&lt;typename F, typename R, typename T&gt; </div>
 <div class="line">is_nothrow_applicable_r_v&lt;F, R, T&gt; ||</div>
 <div class="line">std::is_nothrow_invocable_r_v&lt;F, R, T&gt;</div>
 </div><!-- fragment -->
-<p class="definition">Definition at line <a class="el" href="tuple_8hpp_source.html#l00553">553</a> of file <a class="el" href="tuple_8hpp_source.html">tuple.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="tuple_8hpp_source.html#l00580">580</a> of file <a class="el" href="tuple_8hpp_source.html">tuple.hpp</a>.</p>
 
 </div>
 </div>
@@ -6899,7 +6924,7 @@ template&lt;typename F, typename T&gt; </div>
 <b>Initial value:</b><div class="fragment"><div class="line">                                             =</div>
 <div class="line">is_nothrow_applicable_v&lt;F, T&gt; || std::is_nothrow_invocable_v&lt;F, T&gt;</div>
 </div><!-- fragment -->
-<p class="definition">Definition at line <a class="el" href="tuple_8hpp_source.html#l00535">535</a> of file <a class="el" href="tuple_8hpp_source.html">tuple.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="tuple_8hpp_source.html#l00562">562</a> of file <a class="el" href="tuple_8hpp_source.html">tuple.hpp</a>.</p>
 
 </div>
 </div>
@@ -6929,7 +6954,7 @@ template&lt;typename T&gt; </div>
 </div><!-- fragment -->
 <p>Check if tuple. </p>
 
-<p class="definition">Definition at line <a class="el" href="tuple_8hpp_source.html#l00521">521</a> of file <a class="el" href="tuple_8hpp_source.html">tuple.hpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="tuple_8hpp_source.html#l00548">548</a> of file <a class="el" href="tuple_8hpp_source.html">tuple.hpp</a>.</p>
 
 </div>
 </div>

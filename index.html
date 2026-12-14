@@ -10,7 +10,7 @@
       
       
       
-        <link rel="next" href="arch/overview/">
+        <link rel="next" href="getting-started/">
       
       
         
@@ -322,6 +322,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#status" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Status
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#documentation" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -346,6 +357,33 @@
   
   
   
+    <li class="md-nav__item">
+      <a href="getting-started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
     
     
     
@@ -355,10 +393,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
         
           
-          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
             
   
   
@@ -376,8 +414,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_2">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -446,33 +484,6 @@
           </ul>
         </nav>
       
-    </li>
-  
-
-    
-      
-      
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="getting-started/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Getting Started
-  
-
-    
-  </span>
-  
-  
-
-      </a>
     </li>
   
 
@@ -657,6 +668,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#status" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Status
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#documentation" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -688,7 +710,7 @@
 
 
 <h1 id="loom">Loom</h1>
-<p><strong>A proof-of-concept virtual machine for SPMD execution, embedded in C++.</strong></p>
+<p><strong>A proof-of-concept virtual machine for SPMD execution.</strong></p>
 <h2 id="overview">Overview</h2>
 <p>Loom is an experimental software framework exploring an alternative execution model
 for data-parallel SPMD programs.
@@ -727,9 +749,10 @@ Threads that are not active during a given execution step leave their processing
 where threads frequently diverge and follow different paths.
 Conventional reconvergence mechanisms help manage this problem, but they cannot always prevent substantial lane underutilization.</p>
 <p>This raises an interesting question:
-<strong>what if we stopped trying to keep threads in their original groups and instead regrouped them dynamically based on their current execution paths?</strong></p>
+<strong>what if we stopped trying to keep threads in their original groups and instead regrouped them dynamically based on their current execution paths?</strong>
+<a href="arch/overview/">Read further.</a></p>
 <h2 id="benchmarks">Benchmarks</h2>
-<p>There are quite a few benchmarks available. See <a href="getting-started/">Getting Started</a> on how to run them and <a href="bm-results/">Benchmark Results</a>
+<p>There are just a few benchmarks available. See <a href="getting-started/">Getting Started</a> on how to run them and <a href="bm-results/">Benchmark Results</a>
 to compare the results across different hardware.</p>
 <h2 id="demo">Demo</h2>
 <p>The project comes with an interactive path-tracing demo showing execution of the same path-tracing kernel with different VM backends.
@@ -739,10 +762,45 @@ Executing the  kernel on the hybrid VM backend makes the path tracer inherently 
   Your browser does not support video playback.
 </video>
 
+<h2 id="status">Status</h2>
+<p>The project started as a virtual machine embedded in C++, mainly because this seemed to be the quickest way to put the concept to the test.
+The prototype produced some promising results,
+but its current design has reached several limitations that make further development increasingly difficult.</p>
+<dl>
+<dt><code>Kernel development complexity</code></dt>
+<dd>
+<p>The only way to write kernels is currently through assembly. Even relatively simple programs become cumbersome to write and maintain this way.
+The project provides libraries for running kernels and inspecting their execution state,
+but these help with debugging rather than the actual development process.</p>
+</dd>
+<dt><code>C++ as the host language</code></dt>
+<dd>
+<p>The situation is further complicated by the fact that the VM is embedded in C++.
+Kernels are effectively compiled together with the host code, relying heavily on C++ templates and metaprogramming.
+This makes the development experience rather unpleasant, especially when things go wrong.
+If you've ever seen the error messages produced by C++ compilers for deeply nested template instantiations, you probably know what I mean.</p>
+</dd>
+<dt><code>Compilation memory consumption</code></dt>
+<dd>
+<p>Deep template instantiation chains also come at a significant cost in compilation resources.
+Memory consumption grows rapidly with kernel complexity.
+For example, compiling the Path Tracer V2 kernel requires around 30 GB of RAM.
+This makes experimentation and development increasingly impractical.</p>
+</dd>
+<dt><code>Performance scaling</code></dt>
+<dd>
+<p>Despite extensive optimizations and vectorization, performance degrades significantly as control flow becomes more complex.
+The VM's execution model is implemented on top of C++, so its performance is inevitably affected by the limitations and overhead of
+the host language and runtime environment. Calling conventions are among the suspected bottlenecks.</p>
+</dd>
+</dl>
+<p>These limitations  make the current implementation a poor foundation for further experimentation.
+The project is therefore on hold while a more suitable implementation approach is being considered.</p>
 <h2 id="documentation">Documentation</h2>
 <ul>
 <li><a href="getting-started/">Getting Started</a> -- Instructions how to build and benchmark.</li>
 <li><a href="arch/overview/">Architecture Overview</a> -- Abstract machine, execution model and scheduling.</li>
+<li><a href="arch/article/">Article</a> -- Academic approach to explain the concept.</li>
 <li><a href="api/">API Reference</a> -- Generated C++ API documentation.</li>
 </ul>
 
@@ -796,7 +854,7 @@ Executing the  kernel on the hybrid VM backend makes the path tracer inherently 
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": ".", "features": "content.tabs.link", "search": "assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": ".", "features": ["content.tabs.link", "content.code.annotate"], "search": "assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
       <script src="assets/javascripts/bundle.d7400e89.min.js"></script>
