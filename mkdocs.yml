@@ -1,10 +1,10 @@
 site_name: Loom
 nav:
   - Home: index.md
+  - Getting Started: getting-started.md
   - Architecture:
       - Overview: arch/overview.md
       - Article: arch/article.md
-  - Getting Started: getting-started.md
   - API Reference: api.md
   - Benchmarks:
       - Results: bm-results.md
@@ -15,7 +15,15 @@ markdown_extensions:
   - def_list
   - tables
   - pymdownx.details
-  - pymdownx.superfences
+  - pymdownx.highlight:
+      anchor_linenums: true
+      line_spans: __span
+      pygments_lang_class: true
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
   - pymdownx.tabbed:
       alternate_style: true
       slugify: !!python/object/apply:pymdownx.slugs.slugify
@@ -23,5 +31,7 @@ markdown_extensions:
           case: lower
 theme:
   name: material
-  features: content.tabs.link
+  features:
+    - content.tabs.link
+    - content.code.annotate
 repo_url: https://github.com/groundflyer/loom
