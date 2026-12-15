@@ -1,0 +1,95 @@
+.execution-diagram {
+  margin: 1.5rem 0;
+  padding: 1rem;
+  border: 1px solid var(--md-default-fg-color--lightest);
+  border-radius: 0.5rem;
+}
+
+.execution-diagram .diagram-heading {
+  font-weight: 600;
+  font-size: 0.9rem;
+  margin: 0.5rem 0;
+}
+
+.execution-diagram .instance-row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.3rem;
+}
+
+.execution-diagram > .instance-row {
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+}
+
+.execution-diagram .instance {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.5rem;
+  border-radius: 0.25rem;
+  font-weight: 600;
+  color: #26364a;
+}
+
+.execution-diagram .gang-a {
+  background: #dceafa;
+}
+
+.execution-diagram .gang-b {
+  background: #fce8cf;
+}
+
+.execution-diagram .gang-c {
+  background: #e6e2f5;
+}
+
+.execution-diagram .warp-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.execution-diagram .warp {
+  padding: 0.6rem;
+  border: 1px solid var(--md-default-fg-color--lightest);
+  border-radius: 0.4rem;
+  min-width: 0;
+}
+
+.execution-diagram .warp-label {
+  font-size: 0.8rem;
+  margin-bottom: 0.4rem;
+  color: var(--md-default-fg-color--light);
+}
+
+.execution-diagram .diagram-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-top: 1rem;
+  font-size: 0.8rem;
+}
+
+.execution-diagram .diagram-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.execution-diagram .legend-color {
+  width: 0.8rem;
+  height: 0.8rem;
+  border-radius: 0.15rem;
+}
+
+.execution-diagram .diagram-caption {
+  margin-top: 0.75rem;
+  font-size: 0.8rem;
+  color: var(--md-default-fg-color--light);
+}
+
+@media (max-width: 600px) {
+  .execution-diagram .warp-grid {
+    grid-template-columns: 1fr;
+  }
+}

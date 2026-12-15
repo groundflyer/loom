@@ -69,9 +69,9 @@ var NAVTREEINDEX =
 [
 "aabb_8hpp.html",
 "common_8hpp_source.html",
-"macros_8hpp.html",
-"namespaceloom_1_1vm_1_1simd.html#aca48e9f4869370f2f9970061a7e9e7de",
-"structloom_1_1vm_1_1kernel__blank.html#abca955456054b8a8e1750ed0d2dc324e"
+"logging_8hpp.html",
+"namespaceloom_1_1vm_1_1simd.html#ac603660352010f141f5c01962ac1b278",
+"structloom_1_1vm_1_1kernel__blank.html#a3e992ef31e07bf7013286ca48ef6becf"
 ];
 
 var SYNCONMSG = 'click to disable panel synchronization';

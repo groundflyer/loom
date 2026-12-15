@@ -1,5 +1,7 @@
 var NAVTREEINDEX3 =
 {
+"namespaceloom_1_1vm_1_1simd.html#ac603660352010f141f5c01962ac1b278":[4,0,1,1,0,83],
+"namespaceloom_1_1vm_1_1simd.html#ac91fed3223b6fd2946ba94b95480e891":[4,0,1,1,0,78],
 "namespaceloom_1_1vm_1_1simd.html#aca48e9f4869370f2f9970061a7e9e7de":[4,0,1,1,0,75],
 "namespaceloom_1_1vm_1_1simd.html#aca48e9f4869370f2f9970061a7e9e7dea65c5d3deef189d8cd0cadedc336c89ff":[4,0,1,1,0,75,2],
 "namespaceloom_1_1vm_1_1simd.html#aca48e9f4869370f2f9970061a7e9e7dea97434b77143321ad143ee2e0832d680a":[4,0,1,1,0,75,1],
@@ -76,7 +78,7 @@ var NAVTREEINDEX3 =
 "operators_8hpp.html#aedd11d3a09bd972acdabdc809d020f37":[7,0,6,8,10],
 "operators_8hpp_source.html":[7,0,6,8],
 "pages.html":[],
-"primary_8cpp_source.html":[7,0,0,5],
+"primary_8cpp_source.html":[7,0,0,7],
 "primitives_8cpp_source.html":[7,0,5,4],
 "programs_8hpp_source.html":[7,0,5,5],
 "property__test_8hpp.html":[7,0,5,6],
@@ -97,7 +99,7 @@ var NAVTREEINDEX3 =
 "ref_8hpp_source.html":[7,0,4,1,5],
 "root__finding_8cpp_source.html":[7,0,2,5],
 "root__finding_8hpp_source.html":[7,0,5,7],
-"root__finding__bisection_8cpp_source.html":[7,0,0,8],
+"root__finding__bisection_8cpp_source.html":[7,0,0,10],
 "simd_8hpp.html":[7,0,6,9],
 "simd_8hpp_source.html":[7,0,6,9],
 "smallpt_2common_2render_8hpp_source.html":[7,0,4,0,3],
@@ -247,7 +249,5 @@ var NAVTREEINDEX3 =
 "structloom_1_1vm_1_1kernel__blank.html#a12626c566d895fb49b0b5fb77ccfec13":[6,0,0,1,27,6],
 "structloom_1_1vm_1_1kernel__blank.html#a22921eeb167271ca70fe8f2793142697":[4,0,1,1,29,2],
 "structloom_1_1vm_1_1kernel__blank.html#a22921eeb167271ca70fe8f2793142697":[6,0,0,1,27,2],
-"structloom_1_1vm_1_1kernel__blank.html#a3e992ef31e07bf7013286ca48ef6becf":[4,0,1,1,29,4],
-"structloom_1_1vm_1_1kernel__blank.html#a3e992ef31e07bf7013286ca48ef6becf":[6,0,0,1,27,4],
-"structloom_1_1vm_1_1kernel__blank.html#abca955456054b8a8e1750ed0d2dc324e":[4,0,1,1,29,5]
+"structloom_1_1vm_1_1kernel__blank.html#a3e992ef31e07bf7013286ca48ef6becf":[4,0,1,1,29,4]
 };

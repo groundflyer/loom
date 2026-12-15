@@ -1,5 +1,7 @@
 var NAVTREEINDEX4 =
 {
+"structloom_1_1vm_1_1kernel__blank.html#a3e992ef31e07bf7013286ca48ef6becf":[6,0,0,1,27,4],
+"structloom_1_1vm_1_1kernel__blank.html#abca955456054b8a8e1750ed0d2dc324e":[4,0,1,1,29,5],
 "structloom_1_1vm_1_1kernel__blank.html#abca955456054b8a8e1750ed0d2dc324e":[6,0,0,1,27,5],
 "structloom_1_1vm_1_1kernel__blank.html#af8e687cdffc70e25128f405a57f6dcdb":[4,0,1,1,29,1],
 "structloom_1_1vm_1_1kernel__blank.html#af8e687cdffc70e25128f405a57f6dcdb":[6,0,0,1,27,1],
@@ -159,7 +161,7 @@ var NAVTREEINDEX4 =
 "threadpool_8cpp_source.html":[7,0,5,12],
 "threadpool_8hpp.html":[7,0,1,12],
 "threadpool_8hpp_source.html":[7,0,1,12],
-"threefry_8cpp_source.html":[7,0,0,9],
+"threefry_8cpp_source.html":[7,0,0,11],
 "timer_8hpp.html":[7,0,1,13],
 "timer_8hpp_source.html":[7,0,1,13],
 "tmp_8cpp_source.html":[7,0,5,13],
@@ -192,11 +194,12 @@ var NAVTREEINDEX4 =
 "vm_2pt_8hpp_source.html":[7,0,4,2,4],
 "vm_8hpp_source.html":[7,0,4,2,7],
 "vm__fp__mix_8cpp_source.html":[7,0,5,19],
-"vm__linal_8cpp_source.html":[7,0,5,20],
-"vm__mp_8cpp_source.html":[7,0,5,21],
-"vm__root__finding_8cpp_source.html":[7,0,5,22],
-"vm__simd_8cpp_source.html":[7,0,5,23],
-"vm__simd__compact_8cpp_source.html":[7,0,5,24],
-"vm__smallpt_8cpp_source.html":[7,0,5,25],
-"vm__test__suite__utils_8hpp_source.html":[7,0,5,26]
+"vm__int__mix_8cpp_source.html":[7,0,5,20],
+"vm__linal_8cpp_source.html":[7,0,5,21],
+"vm__mp_8cpp_source.html":[7,0,5,22],
+"vm__root__finding_8cpp_source.html":[7,0,5,23],
+"vm__simd_8cpp_source.html":[7,0,5,24],
+"vm__simd__compact_8cpp_source.html":[7,0,5,25],
+"vm__smallpt_8cpp_source.html":[7,0,5,26],
+"vm__test__suite__utils_8hpp_source.html":[7,0,5,27]
 };

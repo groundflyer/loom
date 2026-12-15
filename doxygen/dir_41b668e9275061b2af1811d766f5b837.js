@@ -5,6 +5,8 @@ var dir_41b668e9275061b2af1811d766f5b837 =
     [ "fibonacci.cpp", "benchmarks_2fibonacci_8cpp_source.html", null ],
     [ "fp_mix.cpp", "fp__mix_8cpp_source.html", null ],
     [ "fp_mix.hpp", "fp__mix_8hpp_source.html", null ],
+    [ "int_mix.cpp", "int__mix_8cpp_source.html", null ],
+    [ "int_mix.hpp", "int__mix_8hpp_source.html", null ],
     [ "primary.cpp", "primary_8cpp_source.html", null ],
     [ "pt.cpp", "benchmarks_2pt_8cpp_source.html", null ],
     [ "render.hpp", "benchmarks_2render_8hpp_source.html", null ],

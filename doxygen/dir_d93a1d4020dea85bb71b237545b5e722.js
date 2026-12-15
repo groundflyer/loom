@@ -20,6 +20,7 @@ var dir_d93a1d4020dea85bb71b237545b5e722 =
     [ "util.hpp", "util_8hpp_source.html", null ],
     [ "vm.cpp", "tests_2vm_8cpp_source.html", null ],
     [ "vm_fp_mix.cpp", "vm__fp__mix_8cpp_source.html", null ],
+    [ "vm_int_mix.cpp", "vm__int__mix_8cpp_source.html", null ],
     [ "vm_linal.cpp", "vm__linal_8cpp_source.html", null ],
     [ "vm_mp.cpp", "vm__mp_8cpp_source.html", null ],
     [ "vm_root_finding.cpp", "vm__root__finding_8cpp_source.html", null ],

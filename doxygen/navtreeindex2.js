@@ -1,5 +1,7 @@
 var NAVTREEINDEX2 =
 {
+"logging_8hpp.html":[7,0,1,6],
+"logging_8hpp_source.html":[7,0,1,6],
 "macros_8hpp.html":[7,0,6,6],
 "macros_8hpp_source.html":[7,0,6,6],
 "math_8hpp.html":[7,0,1,7],
@@ -247,7 +249,5 @@ var NAVTREEINDEX2 =
 "namespaceloom_1_1vm_1_1simd.html#a9ce59d2a9776142f3607e2ed71d66070":[4,0,1,1,0,85],
 "namespaceloom_1_1vm_1_1simd.html#aa75264b67cd66dd05c53f8260bedddee":[4,0,1,1,0,65],
 "namespaceloom_1_1vm_1_1simd.html#ab53db934c13a69df36e894a0d20e758a":[4,0,1,1,0,89],
-"namespaceloom_1_1vm_1_1simd.html#ab63c9ca39973768ec9e16d9dd2f35e28":[4,0,1,1,0,67],
-"namespaceloom_1_1vm_1_1simd.html#ac603660352010f141f5c01962ac1b278":[4,0,1,1,0,83],
-"namespaceloom_1_1vm_1_1simd.html#ac91fed3223b6fd2946ba94b95480e891":[4,0,1,1,0,78]
+"namespaceloom_1_1vm_1_1simd.html#ab63c9ca39973768ec9e16d9dd2f35e28":[4,0,1,1,0,67]
 };

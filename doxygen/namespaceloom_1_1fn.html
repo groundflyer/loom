@@ -2856,11 +2856,11 @@ template&lt;typename Dur, std::size_t N&gt; </div>
 <div class="line"><span class="lineno">  171</span>               <span class="stringliteral">&quot;Slowdown&quot;</span>,</div>
 <div class="line"><span class="lineno">  172</span>               sd_width);</div>
 <div class="line"><span class="lineno">  173</span> </div>
-<div class="line"><span class="lineno">  174</span>    fmt::print(<span class="stringliteral">&quot;|:{0:-^{1}}|:{0:-^{2}}:|:{0:-^{3}}:|\n&quot;</span>,</div>
+<div class="line"><span class="lineno">  174</span>    fmt::print(<span class="stringliteral">&quot;|:{0:-^{1}}|:{0:-^{2}}:|{0:-^{3}}:|\n&quot;</span>,</div>
 <div class="line"><span class="lineno">  175</span>               <span class="stringliteral">&quot;&quot;</span>,</div>
 <div class="line"><span class="lineno">  176</span>               id_width + 1,</div>
 <div class="line"><span class="lineno">  177</span>               time_width,</div>
-<div class="line"><span class="lineno">  178</span>               sd_width);</div>
+<div class="line"><span class="lineno">  178</span>               sd_width + 1);</div>
 <div class="line"><span class="lineno">  179</span> </div>
 <div class="line"><span class="lineno">  180</span>    <span class="keywordflow">for</span>(<span class="keyword">const</span> <span class="keyword">auto</span>&amp; [<span class="keywordtype">id</span>, dur]: results)</div>
 <div class="line"><span class="lineno">  181</span>        fmt::print(<span class="stringliteral">&quot;| {:&lt;{}} | {} | {:&gt;{}.2f}x |\n&quot;</span>,</div>

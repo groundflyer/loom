@@ -245,9 +245,9 @@ var NAVTREEINDEX1 =
 "immovable__vector_8hpp_source.html":[7,0,1,4],
 "index.html":[],
 "index.html":[0],
+"int__mix_8cpp_source.html":[7,0,0,5],
+"int__mix_8hpp_source.html":[7,0,0,6],
 "io_8hpp_source.html":[7,0,4,0,2],
 "linal_8cpp.html":[7,0,5,3],
-"linal_8cpp_source.html":[7,0,5,3],
-"logging_8hpp.html":[7,0,1,6],
-"logging_8hpp_source.html":[7,0,1,6]
+"linal_8cpp_source.html":[7,0,5,3]
 };
