@@ -40,32 +40,21 @@ we don't want their identity or original ordering to dictate how they access dat
 Instead, we make the data interface explicit: a kernel declares what it takes as input and what it returns as the result of its computation.
 Data access is no longer implicitly tied to thread identity.
 
-### Execution state
-
 How do we represent the execution state of an individual kernel instance?
 
 Our execution model is fairly low-level, so let's start with something familiar: assembly language and registers.
-
 Each kernel instance has its own set of mutable, persistent virtual registers.
 They hold the instance's execution state and retain their values across scheduling and regrouping operations.
 
-### Control flow
-
 For control flow, we'll borrow another familiar concept from conventional assembly: labels and jumps.
-
 But let's go a little further than ordinary conditional jumps. We also support multi-way jumps,
 allowing a single instruction to select between several possible destinations.
-
 As we'll see later, this turns out to be particularly useful for our execution model.
 
 One restriction worth mentioning is that we don't support indirect jumps.
 The program's control-flow topology must be known at compile time, even though the actual execution path is determined at runtime.
 
-### Types
-
-Finally, we need type annotations for registers.
-
-### Example
+Finally, we need type annotations for registers and instructions.
 
 Here is a small example implementing Fibonacci numbers:
 
@@ -217,7 +206,7 @@ To illustrate the process of thread pool state evolution, let's consider an exem
 ## Hybrid execution
 
 Let's take a closer look at the execution algorithm.
-The example above illustrate how instances can diverge and form different gangs.
+The example above illustrates how instances can diverge and form different gangs.
 But there's a catch: real programs don't necessarily branch that aggressively.
 Quite often, most instances in a gang continue executing together for several basic blocks.
 
