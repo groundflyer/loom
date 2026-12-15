@@ -171,11 +171,11 @@ print_results(std::array<bm_result<Dur>, N> results) noexcept
                "Slowdown",
                sd_width);
 
-    fmt::print("|:{0:-^{1}}|:{0:-^{2}}:|:{0:-^{3}}:|\n",
+    fmt::print("|:{0:-^{1}}|:{0:-^{2}}:|{0:-^{3}}:|\n",
                "",
                id_width + 1,
                time_width,
-               sd_width);
+               sd_width + 1);
 
     for(const auto& [id, dur]: results)
         fmt::print("| {:<{}} | {} | {:>{}.2f}x |\n",
