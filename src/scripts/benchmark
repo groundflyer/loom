@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 
 # Select and run benchmarks
-
+# This script is part of
 # Loom: a proof-of-concept virtual machine for SPMD execution
 # Copyright (C) 2026 Roman Saldygashev (sldg.roman@gmail.com)
 
@@ -19,10 +19,10 @@
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 showhelp() {
-    echo "Usage: $0 <CLASS> <BIN_DIR> <LOG_DIR> [bm_args...]"
-    echo -e "\tCLASS\tbenchmarks to run: all, light, render"
+    echo "Usage: $0 <BIN_DIR> <LOG_DIR> <CLASS> [bm_args...]"
     echo -e "\tBIN_DIR\tdirectory with compiled benchmarks"
     echo -e "\tLOG_DIR\tdirectory with benchmark logs"
+    echo -e "\tCLASS\tbenchmarks to run: all, light, render"
     echo -e "\tbm_args...\targuments to pass to the benchmarks, e.g. -n20 -s100000"
 }
 
@@ -31,9 +31,9 @@ if [[ $# < 3 ]]; then
     exit 1
 fi
 
-CLASS=$1
-BIN_DIR=$2
-LOG_DIR=$3
+BIN_DIR=$1
+LOG_DIR=$2
+CLASS=$3
 shift 3
 
 light=(

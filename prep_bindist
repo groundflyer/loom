@@ -31,7 +31,10 @@ for arch in ${(k)builds}; do
 done
 
 mkdir "$stage/scripts"
-cp src/scripts/* "$stage/scripts"
+cp src/scripts/benchmark "$stage/scripts"
+cp src/scripts/report.py "$stage/scripts"
+cp src/scripts/run_benchmarks.sh "$stage"
+cp src/scripts/run_demo.sh "$stage"
 cp ext/scripts/x86-64-level  "$stage/scripts"
 
 tar -C "$stage" -czf "$PWD/$archive" .
