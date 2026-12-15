@@ -124,6 +124,12 @@ inline constexpr GM_0U<T> gm_0u{};
 template <std::unsigned_integral T>
 inline constexpr GM_U3<T> gm_u3{};
 
+template <std::integral T>
+inline constexpr GMIntRange<T,
+                            std::numeric_limits<T>::lowest(),
+                            std::numeric_limits<T>::max()>
+    gm_int_full{};
+
 template <std::floating_point T>
 struct GM_J4
 {
@@ -202,7 +208,18 @@ struct GM_F3
     auto
     operator()(loom::RandomState& rs) const noexcept
     {
-        return [g_f = gm_float<T>(rs)]() mutable noexcept
-        { return std::tuple{g_f(), g_f(), g_f()}; };
+        return [g = gm_float<T>(rs)]() mutable noexcept
+        { return std::tuple{g(), g(), g()}; };
+    }
+};
+
+template <std::integral T>
+struct GM_I3
+{
+    auto
+    operator()(loom::RandomState& rs) const noexcept
+    {
+        return [g = gm_int_full<T>(rs)]() mutable noexcept
+        { return std::tuple{g(), g(), g()}; };
     }
 };
