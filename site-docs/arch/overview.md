@@ -64,7 +64,6 @@ The program's control-flow topology must be known at compile time, even though t
 ### Types
 
 Finally, we need type annotations for registers.
-Throughout this document, we'll refer to a typed register (a register together with its type) as a *variable*.
 
 ### Example
 
@@ -105,7 +104,7 @@ Consequently, our PC is actually a *basic block pointer*.
     This gives us a convenient unit for tracking execution progress and grouping kernel instances.
 
     However, experiments show that basic blocks are still too small for efficient execution on contemporary hardware.
-    We'll revisit this issue when discussing scheduling.
+    We'll revisit this issue when discussing implementation drawbacks.
 
 Another detail I didn't mention in the previous section: we have two special labels with rather obvious meanings:
 *START* and *HALT*.
@@ -148,14 +147,14 @@ Every instance initialized to `START` state.
 Once all instances have finished (reached `HALT`), their results are collected and returned as the output of the computation.
 Between these two stages, the execution proceeds in a loop:
 
-1. **Group.** All instances currently pointing to the same basic block form an execution group.
-2. **Execute.** Each group executes the operation associated with its common PC. All instances in the group perform the same operation in parallel.
+1. **Group.** All instances currently pointing to the same basic block form an execution group (*gang*).
+2. **Execute.** Each gang executes the operation associated with its common PC. All instances in the gang perform the same operation in parallel.
 Depending on the operation, an instance may advance to another basic block, jump to a different one, or terminate.
 4. **Sort.** Sort the instances by their updated PC.
 
 We repeat this process until every kernel instance terminates.
 
-Notice that execution within a group requires no predication: all its instances execute the same operation.
+Notice that execution within a gang requires no predication: all its instances execute the same operation.
 When control flow diverges, instances simply end up in different gangs and continue independently.
 They may eventually converge again when they reach the same basic block.
 
@@ -174,7 +173,7 @@ In other words, it takes as many new tasks as there are available slots, or as m
 
 This allows the thread pool to stay populated while input tasks are being consumed, without waiting for all currently active instances to finish.
 
-The execution algorithm itself doesn't change: we still group instances by PC, execute their groups, and sort them.
+The execution algorithm itself doesn't change: we still group instances by PC, execute their gangs, and sort them.
 The only addition is that completed instances can be replaced with new work.
 
 Here is a flowchart of the algorithm:
@@ -209,14 +208,112 @@ flowchart TB
     style Retrieve fill:#4dbd58
 ```
 
-To illustrate the process of thread pool state evolution, let's consider a kernel with unstructured control flow and three basic blocks:
+To illustrate the process of thread pool state evolution, let's consider an exemplary kernel with unstructured control flow and three basic blocks:
 
-| Kernel's CFG  | Thread pool state evolution |
+| Control-flow graph  | Thread pool state evolution |
 |:-:|:-:|
 | ![cfg](../assets/svg/cfg1.svg){width=400}  | ![transitions](../assets/svg/states.svg){width=400}  |
 
+## Hybrid execution
+
+Let's take a closer look at the execution algorithm.
+The example above illustrate how instances can diverge and form different gangs.
+But there's a catch: real programs don't necessarily branch that aggressively.
+Quite often, most instances in a gang continue executing together for several basic blocks.
+
+In such cases, sorting and regrouping after every execution pass is rather wasteful.
+We might end up doing almost the same grouping over and over again, while paying the cost of sorting and moving execution state each time.
+
+To address this, we introduce *hybrid execution*:
+instead of regrouping the entire thread pool after every basic block,
+we allow gangs of instances to execute several basic blocks locally before returning to global scheduling.
+
+### SIMD execution
+
+Our prototype implements this idea using fixed-width SIMD instructions on x86 processors.
+
+Unlike our abstract machine, SIMD instructions operate on fixed-width registers and execute a fixed number of elements at once.
+Let's call this width the *SIMD warp width*.
+
+We therefore organize the thread pool into fixed-width groups called *warps*.
+Each warp contains a fixed number of persistent kernel instances, and the pool capacity is chosen to be divisible by the warp width.
+
+An important distinction: a warp is not necessarily the same thing as a gang.
+
+A gang consists of instances currently pointing to the same basic block, whereas a warp is simply a fixed-width execution group.
+Consequently, a gang can be smaller than a warp, or a warp can contain instances belonging to several different gangs.
+
+<div class="execution-diagram">
+
+  <div class="diagram-heading">Global thread pool — sorted by PC</div>
+  <div class="instance-row">
+    <div class="instance gang-a">A</div>
+    <div class="instance gang-a">A</div>
+    <div class="instance gang-a">A</div>
+    <div class="instance gang-b">B</div>
+    <div class="instance gang-b">B</div>
+    <div class="instance gang-c">C</div>
+    <div class="instance gang-c">C</div>
+    <div class="instance gang-c">C</div>
+  </div>
+
+  <div class="diagram-heading">Fixed-width SIMD warps</div>
+  <div class="warp-grid">
+    <div class="warp">
+      <div class="warp-label">Warp 0</div>
+      <div class="instance-row">
+        <div class="instance gang-a">A</div>
+        <div class="instance gang-a">A</div>
+        <div class="instance gang-a">A</div>
+        <div class="instance gang-b">B</div>
+      </div>
+    </div>
+    <div class="warp">
+      <div class="warp-label">Warp 1</div>
+      <div class="instance-row">
+        <div class="instance gang-b">B</div>
+        <div class="instance gang-c">C</div>
+        <div class="instance gang-c">C</div>
+        <div class="instance gang-c">C</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+This is where predication comes into play. SIMD instructions operate on the entire warp, but we use predicates (lane masks)
+to select which instances actually participate in a particular operation.
+This allows us to execute different gangs within the same warp without requiring them to be regrouped immediately.
+
+### Local execution and global regrouping
+
+We can now combine both approaches.
+
+Instead of returning to global sorting after every basic block, a warp can continue executing locally.
+We use predication and reconvergence to keep its execution reasonably coherent, even as instances take different control-flow paths.
+
+!!! info "Reconvergence"
+    Reconvergence is when threads that have taken different control-flow paths meet again at a common point in the program and
+    can resume execution together.
+
+    See [Slang docs](https://docs.shader-slang.org/en/latest/external/slang/docs/language-reference/basics-execution-divergence-reconvergence.html)
+    for a short explanation and examples.
+
+Eventually, however, local execution becomes inefficient. When the warp's utilization falls below a specified threshold,
+we stop its local execution and return its instances to the global scheduler.
+
+The scheduler then sorts the thread pool by PC and forms new gangs, potentially bringing together instances that were
+previously executing in different warps.
+
+This gives us two levels of execution:
+
+- **Local execution:** warps execute multiple basic blocks using SIMD instructions, predication, and dynamic reconvergence.
+- **Global scheduling:** instances are regrouped across the entire thread pool through sorting.
+
+The result is a compromise: we avoid the cost of global sorting after every basic block while retaining the ability to
+dynamically reorganize execution when it becomes beneficial.
+
 ## Further Reading
 
-- [Article](article.md)
+- [Paper](article.md)
 - [Implementation](implementation.md)
 - [Programming Tutorial](guide/asm.md)

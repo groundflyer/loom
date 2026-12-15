@@ -1,4 +1,4 @@
-# Draft Article
+# Draft Paper
 
 <iframe
   src="../../assets/pdf/draft.pdf"

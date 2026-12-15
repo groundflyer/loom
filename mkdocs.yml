@@ -4,7 +4,7 @@ nav:
   - Getting Started: getting-started.md
   - Architecture:
       - Overview: arch/overview.md
-      - Article: arch/article.md
+      - Paper: arch/article.md
   - API Reference: api.md
   - Benchmarks:
       - Results: bm-results.md
@@ -13,7 +13,9 @@ markdown_extensions:
   - admonition
   - attr_list
   - def_list
+  - md_in_html
   - tables
+  - pymdownx.blocks.caption
   - pymdownx.details
   - pymdownx.highlight:
       anchor_linenums: true
@@ -35,3 +37,5 @@ theme:
     - content.tabs.link
     - content.code.annotate
 repo_url: https://github.com/groundflyer/loom
+extra_css:
+  - assets/stylesheets/extra.css
