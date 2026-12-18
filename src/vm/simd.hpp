@@ -66,9 +66,22 @@ constexpr inline fsize_t simd_width = 16; // 128
 struct info
 {
 #if defined(__AVX512F__)
-    static constexpr char value[] = "avx512";
+    static constexpr char value[] = "avx512f"
+#if defined(__AVX512DQ__)
+                                    ",avx512dq"
+#endif
+#if defined(__AVX512BW__)
+                                    ",avx512bw"
+#endif
+#if defined(__AVX512ER__)
+                                    ",avx512er"
+#endif
+        ;
 #elif defined(__AVX2__)
-    static constexpr char value[] = "avx2";
+    static constexpr char value[] = "avx2"
+#if defined(__FMA__)
+                                    ",fma"
+#endif;
 #elif defined(__AVX__)
     static constexpr char value[] = "avx";
 #else
@@ -820,8 +833,14 @@ MK_AVX512_MASK_ABS_INTRINSICS(std::int64_t, 8, _mm512_mask_abs_epi64)
 MK_AVX512_MASK_SQRT_INTRINSICS(float, 16, _mm512_mask_sqrt_ps, _mm512_mask_rsqrt14_ps)
 MK_AVX512_MASK_SQRT_INTRINSICS(double, 8, _mm512_mask_sqrt_pd, _mm512_mask_rsqrt14_pd)
 
+#if defined(__AVX512ER__)
+MK_RSQRT_INTRINSICS(float, 16, _mm512_rsqrt28_ps)
+MK_RSQRT_INTRINSICS(double, 8, _mm512_rsqrt28_pd)
+#else
 MK_RSQRT_INTRINSICS(float, 16, _mm512_rsqrt14_ps)
 MK_RSQRT_INTRINSICS(double, 8, _mm512_rsqrt14_pd)
+
+#endif
 
 MK_FMS_INTRINSICS(float, 16, _mm512_fmsub_ps)
 MK_FMS_INTRINSICS(double, 8, _mm512_fmsub_pd)
