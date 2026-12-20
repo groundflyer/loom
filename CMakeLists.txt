@@ -374,7 +374,7 @@ int main(){std::cout << fmt::format(\"{}\",0);}" FmtLibcxx)
 
     set(BM_SRC_DIR src/benchmarks)
 
-    set(bm_srcs threefry.cpp root_finding_bisection.cpp factorial.cpp fibonacci.cpp fp_mix.cpp int_mix.cpp)
+    set(bm_srcs threefry.cpp root_finding_bisection.cpp factorial.cpp fibonacci.cpp fp_mix.cpp int_mix.cpp sort.cpp)
 
     if(BUILD_ALL_BENCHMARKS)
       message(STATUS "Building optional benchmarks")
@@ -410,7 +410,7 @@ int main(){std::cout << fmt::format(\"{}\",0);}" FmtLibcxx)
     endforeach()
 
     add_custom_target(simd_bms DEPENDS bm_threefry bm_fp_mix bm_int_mix)
-    add_custom_target(light_bms DEPENDS bm_root_finding_bisection bm_factorial bm_fibonacci simd_bms)
+    add_custom_target(light_bms DEPENDS bm_root_finding_bisection bm_factorial bm_fibonacci bm_sort simd_bms)
     add_custom_target(heavy_bms)
     add_dependencies(light_targets light_bms)
     add_dependencies(heavy_targets heavy_bms)
