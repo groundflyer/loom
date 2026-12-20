@@ -277,7 +277,7 @@ struct StandardBenchmarkSuite
         std::string
         info() const noexcept
         {
-            return fmt::format("reference;{};{}",
+            return fmt::format("reference;value_type:{};sample_size:{}",
                                TypeInfo<T>::chars,
                                base::sample_size);
         }
@@ -298,7 +298,7 @@ struct StandardBenchmarkSuite
         std::string
         info() const noexcept
         {
-            return fmt::format("scalar;tbd:{};{};{}",
+            return fmt::format("scalar;tbd:{};value_type:{};sample_size:{}",
                                tbd,
                                TypeInfo<T>::chars,
                                base::sample_size);
@@ -326,11 +326,12 @@ struct StandardBenchmarkSuite
         std::string
         info() const noexcept
         {
-            return fmt::format("predicated;ts:{};tbd:{};{};{}",
-                               ts,
-                               tbd,
-                               TypeInfo<T>::chars,
-                               base::sample_size);
+            return fmt::format(
+                "predicated;ts:{};tbd:{};value_type:{};sample_size{}",
+                ts,
+                tbd,
+                TypeInfo<T>::chars,
+                base::sample_size);
         }
 
         std::chrono::steady_clock::duration
@@ -376,13 +377,13 @@ struct StandardBenchmarkSuite
         std::string
         info() const noexcept
         {
-            return fmt::format(
-                "hybrid-full-range;ts:{};tbd:{};UTR:{:.0f}%;{};{}",
-                ts,
-                tbd,
-                ratio2percent<T, UTR>(),
-                TypeInfo<T>::chars,
-                base::sample_size);
+            return fmt::format("hybrid-full-range;ts:{};tbd:{};UTR:{:.0f}%;"
+                               "value_type:{};sample_size:{}",
+                               ts,
+                               tbd,
+                               ratio2percent<T, UTR>(),
+                               TypeInfo<T>::chars,
+                               base::sample_size);
         }
 
         std::chrono::steady_clock::duration
@@ -426,14 +427,14 @@ struct StandardBenchmarkSuite
         std::string
         info() const noexcept
         {
-            return fmt::format(
-                "hybrid-stream;ts:{};tbd:{};UTR:{:.0f}%;size:{};{};{}",
-                ts,
-                tbd,
-                ratio2percent<T, UTR>(),
-                stream_size,
-                TypeInfo<T>::chars,
-                base::sample_size);
+            return fmt::format("hybrid-stream;ts:{};tbd:{};UTR:{:.0f}%;stream_"
+                               "size:{};value_type:{};sample_size:{}",
+                               ts,
+                               tbd,
+                               ratio2percent<T, UTR>(),
+                               stream_size,
+                               TypeInfo<T>::chars,
+                               base::sample_size);
         }
 
         std::chrono::steady_clock::duration
@@ -513,7 +514,7 @@ struct StandardBenchmarkSuite
         std::string
         info() const noexcept
         {
-            return fmt::format("reference;{};{}",
+            return fmt::format("reference;value_type:{};sample_size:{}",
                                TypeInfo<T>::chars,
                                base::sample_size);
         }
@@ -534,7 +535,7 @@ struct StandardBenchmarkSuite
         std::string
         info() const noexcept
         {
-            return fmt::format("scalar;{};{}",
+            return fmt::format("scalar;value_type:{};sample_size:{}",
                                TypeInfo<T>::chars,
                                base::sample_size);
         }
@@ -568,7 +569,9 @@ struct StandardBenchmarkSuite
         std::string
         info() const noexcept
         {
-            return fmt::format("simd;{};{}", TypeInfo<T>::chars, sample_size);
+            return fmt::format("simd;value_type:{};sample_size:{}",
+                               TypeInfo<T>::chars,
+                               sample_size);
         }
 
         std::chrono::steady_clock::duration

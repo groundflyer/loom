@@ -193,13 +193,13 @@ struct RenderSIMDFunction
                                tbd,
                                ratio2percent<float, UTRt>());
         else
-            return fmt::format(
-                "hybrid-full-range;ts:{};tbd:{};{};UTRt:{:.0f}%;UTRh:{:.0f}%",
-                ts,
-                tbd,
-                rcnv_string<rcnv>(),
-                ratio2percent<float, UTRt>(),
-                ratio2percent<float, UTRh>());
+            return fmt::format("hybrid-full-range;ts:{};tbd:{};rcnv:{};UTRt:{:."
+                               "0f}%;UTRh:{:.0f}%",
+                               ts,
+                               tbd,
+                               rcnv_string<rcnv>(),
+                               ratio2percent<float, UTRt>(),
+                               ratio2percent<float, UTRh>());
     }
 
     Clock::duration
@@ -259,20 +259,22 @@ struct RenderSIMDStream
     info() const noexcept
     {
         if constexpr(tbd)
-            return fmt::format("hybrid-stream;ts:{};tbd:{};size:{};UTR:{:.0f}%",
-                               ts,
-                               tbd,
-                               stream_size,
-                               ratio2percent<float, UTRt>());
+            return fmt::format(
+                "hybrid-stream;ts:{};tbd:{};stream_size:{};UTR:{:.0f}%",
+                ts,
+                tbd,
+                stream_size,
+                ratio2percent<float, UTRt>());
         else
-            return fmt::format("hybrid-stream;ts:{};tbd:{};{};size:{};UTRt:{:."
-                               "0f}%;UTRh:{:.0f}%",
-                               ts,
-                               tbd,
-                               rcnv_string<rcnv>(),
-                               stream_size,
-                               ratio2percent<float, UTRt>(),
-                               ratio2percent<float, UTRh>());
+            return fmt::format(
+                "hybrid-stream;ts:{};tbd:{};stream_size:{};size:{};UTRt:{:."
+                "0f}%;UTRh:{:.0f}%",
+                ts,
+                tbd,
+                rcnv_string<rcnv>(),
+                stream_size,
+                ratio2percent<float, UTRt>(),
+                ratio2percent<float, UTRh>());
     }
 
     Clock::duration

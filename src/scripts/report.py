@@ -130,7 +130,7 @@ def get_size(s) -> int | None:
     return int(s) if s.isdecimal() else None
 
 def get_type(s) -> str | None:
-    return s if s in types else None
+    return s if s in ('f32', 'f64', 'u32', 'u64') else None
 
 def parse_bool(s) -> bool:
     return s == 'true'
@@ -150,18 +150,17 @@ def parse_attrs(strings, p):
     return next((v for v in map(p, strings) if v is not None), None)
 
 def make_bid(l) -> BenchmarkID:
-    types = ('f32', 'f64', 'u32', 'u64')
     ss = l.split(';')
     tail = ss[1:]
     extract_prop = lambda prop, parser: parse_attrs(tail, lambda s: get_prop(s, prop, parser))
 
     return BenchmarkID(method=Method[sm_prep(ss[0])],
-                       type=parse_attrs(tail, lambda s: s if s in types else None),
-                       sample_size=parse_attrs(tail, get_size),
+                       type=extract_prop('value_type', get_type),
+                       sample_size=extract_prop('sample_size', int),
                        ts=extract_prop('ts', parse_bool),
                        tbd=extract_prop('tbd', parse_bool),
                        UTR=extract_prop('UTR', lambda s: float(s[:-1]) / 100.0),
-                       stream_size=extract_prop('size', int))
+                       stream_size=extract_prop('stream_size', int))
 
 def parse_record(line: str) -> Record:
     vals = line.split(',')
