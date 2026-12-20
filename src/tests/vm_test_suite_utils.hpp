@@ -147,6 +147,43 @@ struct is_kernel<mock_kernel<_num_blocks, vars>> : std::true_type
 {
 };
 
+template <typename _Sorter>
+struct sorter_name;
+
+template <typename K, typename M, std::size_t H>
+struct sorter_name<bve::CountingSorter<K, M, H>>
+{
+    static constexpr char chars[] = "bve_counting_sort";
+};
+
+template <typename K, typename M, std::size_t H>
+struct sorter_name<simd::CountingSorter<K, M, H>>
+{
+    static constexpr char chars[] = "simd_counting_sort";
+};
+
+template <typename _Sorter>
+struct num_hist
+{
+    static constexpr std::size_t value = 0;
+};
+
+template <typename K, typename M, std::size_t H>
+struct num_hist<bve::CountingSorter<K, M, H>>
+{
+    static constexpr std::size_t value = H;
+};
+
+template <std::unsigned_integral Index, Index num_blocks>
+auto
+make_pc_gen(RandomState& rs, const double p = 0.9) noexcept
+{
+    auto pc_gen   = rs.make_gen<Index>(static_cast<Index>(0), num_blocks - 1);
+    auto halt_gen = [pc_gen, gb = rs.make_gen<bool>(p)]() mutable noexcept
+    { return gb() ? pc_gen() : static_cast<Index>(-1); };
+    return std::pair{pc_gen, halt_gen};
+}
+
 template <template <typename> typename K,
           template <typename> typename GM,
           typename Ref,

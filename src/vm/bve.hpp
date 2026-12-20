@@ -886,7 +886,9 @@ fit_in_bins(const I pc, const I halt_pos) noexcept
 }
 
 /// @brief Counting sort implementation.
-template <Kernel K, typename _Memory>
+/// @tparam H number of concurrent histograms.
+template <Kernel K, std::size_t H = 4, typename _Memory>
+    requires(H > 0)
 fsize_t
 counting_sort(_Memory& in, _Memory& out) noexcept
 {
@@ -897,19 +899,44 @@ counting_sort(_Memory& in, _Memory& out) noexcept
     constexpr fsize_t num_bins = K::num_blocks + 1;
     constexpr index_t halt_pos = static_cast<index_t>(K::num_blocks);
 
-    index_t bins[num_bins] = {};
+    using bins_t =
+        typelist::to<typelist::repeat<H, std::array<index_t, num_bins>>,
+                     std::tuple>;
+    using bins_idxs = std::make_index_sequence<H>;
+
+    bins_t bins{};
 
     // histogram
-    for(index_t pc: in.pc()) ++bins[fit_in_bins(pc, halt_pos)];
+    std::size_t i = 0;
+    for(; i + H <= in.size(); i += H)
+        intlist::for_each(
+            []<std::size_t I>(_Memory& in, bins_t& bins, std::size_t i) noexcept
+            { std::get<I>(bins)[fit_in_bins(in[i + I].pc(), halt_pos)]++; },
+            bins_idxs{},
+            in,
+            bins,
+            i);
 
-    const fsize_t ret = bins[num_bins - 1];
+    for(; i < in.size(); ++i)
+        std::get<0>(bins)[fit_in_bins(in[i].pc(), halt_pos)]++;
+
+    const fsize_t ret = fold_tuple(
+        map_tuple(bins, [](const auto& h) noexcept { return h[num_bins - 1]; }),
+        std::plus<index_t>{},
+        static_cast<index_t>(0));
 
     // prefix sum
-    for(index_t i = 1; i < num_bins; ++i) bins[i] += bins[i - 1];
+    index_t full_h[num_bins] = {};
+    for(index_t k = 0; k < num_bins; ++k)
+        full_h[k] = fold_tuple(
+            map_tuple(bins, [k](const auto& h) noexcept { return h[k]; }),
+            std::plus<index_t>{},
+            static_cast<index_t>(0));
+    for(index_t k = 1; k < num_bins; ++k) full_h[k] += full_h[k - 1];
 
     // fill out
-    for(int i = in.size() - 1; i >= 0; --i)
-        out[--bins[fit_in_bins(in.pc()[i], halt_pos)]] = in[i];
+    for(int k = in.size() - 1; k >= 0; --k)
+        out[--full_h[fit_in_bins(in.pc()[k], halt_pos)]] = in[k];
 
     return ret;
 }
@@ -945,7 +972,7 @@ class SimpleSorter
 };
 
 #define MK_COUNTING_SORTER(NM)                                                \
-    template <Kernel K, typename _Memory>                                     \
+    template <Kernel K, typename _Memory, std::size_t H = 4>                  \
     class CountingSorter                                                      \
     {                                                                         \
         static constexpr auto    halt_pos = K::halt_pos;                      \
@@ -1017,7 +1044,7 @@ class SimpleSorter
         fsize_t                                                               \
         sort() noexcept                                                       \
         {                                                                     \
-            const fsize_t ret = NM::counting_sort<K>(*p_main, *p_aux);        \
+            const fsize_t ret = NM::counting_sort<K, H>(*p_main, *p_aux);     \
             std::swap(p_main, p_aux);                                         \
             return ret;                                                       \
         }                                                                     \

@@ -17,7 +17,6 @@
 // You should have received a copy of the GNU General Public License
 // along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
-
 #pragma once
 
 #include "bse.hpp"
@@ -2685,7 +2684,7 @@ first_group(const packed_vector<typename K::index_t, N> pcs,
 
 /// @brief Vectorized counting sort.
 /// @return number of halted blocks.
-template <Kernel K, typename _Memory>
+template <Kernel K, std::size_t B = 4, typename _Memory>
 fsize_t
 counting_sort(_Memory& in, _Memory& out) noexcept
 {
@@ -2707,7 +2706,7 @@ counting_sort(_Memory& in, _Memory& out) noexcept
     index_t bins[num_bins] = {};
 
     // histogram
-    for(index_t pos = 0; pos < in.size(); pos += N)
+    for(std::size_t pos = 0; pos < in.size(); pos += N)
     {
         const index_vector_t pcs =
             load<N>(in.template view<N>(pos).pc().data());
@@ -2723,42 +2722,46 @@ counting_sort(_Memory& in, _Memory& out) noexcept
 
     // fill out
 #if defined(__AVX512F__)
-    using index_vector = packed_vector<index_t, N>;
-    for(int i = in.size() - 1; i >= 0; i -= static_cast<int>(N))
+    if constexpr(sizeof(index_t) >= 4)
     {
-        index_vector vindex_out;
-        index_vector vindex_in;
-        bool         is_halt = true;
-        for(int j = 0; j < static_cast<int>(N); ++j)
+        using index_vector = packed_vector<index_t, N>;
+        for(int i = in.size() - 1; i >= 0; i -= static_cast<int>(N))
         {
-            const int  ij = i - j;
-            const int  j2 = N - j - 1;
-            const auto pc = in.pc()[ij];
-            is_halt &= pc == halt_pos;
-            vindex_out[j2] = --bins[fit_in_bins(pc, halt_pos)];
-            vindex_in[j2]  = ij;
+            index_vector vindex_out;
+            index_vector vindex_in;
+            bool         is_halt = true;
+            for(int j = 0; j < static_cast<int>(N); ++j)
+            {
+                const int  ij = i - j;
+                const int  j2 = N - j - 1;
+                const auto pc = in.pc()[ij];
+                is_halt &= pc == halt_pos;
+                vindex_out[j2] = --bins[fit_in_bins(pc, halt_pos)];
+                vindex_in[j2]  = ij;
+            }
+
+            auto f = [&]<typename Var>() noexcept
+            {
+                using wrangler =
+                    gather_scatter_intrinsics_wrangler<vartype<Var>,
+                                                       N,
+                                                       index_t>;
+
+                wrangler::scatter(
+                    out.template get<Var>().data(),
+                    vindex_out,
+                    wrangler::gather(vindex_in, in.template get<Var>().data()));
+            };
+
+            if(is_halt)
+                typelist::for_each(typename K::output_vars{}, f);
+            else
+                typelist::for_each(typename K::variables1{}, f);
         }
-
-        auto f = [&]<typename Var>() noexcept
-        {
-            using wrangler =
-                gather_scatter_intrinsics_wrangler<vartype<Var>, N, index_t>;
-
-            wrangler::scatter(
-                out.template get<Var>().data(),
-                vindex_out,
-                wrangler::gather(vindex_in, in.template get<Var>().data()));
-        };
-
-        if(is_halt)
-            typelist::for_each(typename K::output_vars{}, f);
-        else
-            typelist::for_each(typename K::variables1{}, f);
     }
-#else
+#endif
     for(int i = in.size() - 1; i >= 0; --i)
         out[--bins[fit_in_bins(in.pc()[i], halt_pos)]] = in[i];
-#endif
 
     return ret;
 }
@@ -3403,7 +3406,7 @@ class compiler
     using pc        = K::pc;
 
     static constexpr bool is_straightline = K::is_straightline;
-    static constexpr auto halt_pos = K::halt_pos;
+    static constexpr auto halt_pos        = K::halt_pos;
 
     template <typename Block>
     using compile_block = block_compiler<stitch, Block, labelmap, pc>;
@@ -3515,8 +3518,8 @@ class compiler
     };
 
   public:
-    using function =
-        std::conditional_t<K::is_straightline, single_block_evaluator, evaluator>;
+    using function = std::
+        conditional_t<K::is_straightline, single_block_evaluator, evaluator>;
 
     class stream : public stream_facade
     {
@@ -3775,7 +3778,7 @@ class compact_compiler
     using succs     = K::successors;
 
     static constexpr bool    is_straightline = K::is_straightline;
-    static constexpr fsize_t N        = native_vector_extent_v<index_t>;
+    static constexpr fsize_t N               = native_vector_extent_v<index_t>;
     static constexpr packed_vector<index_t, N> halt_pos =
         broadcast<N>(K::halt_pos);
     static constexpr fsize_t threshold = get_threshold_v<N, UTR>;

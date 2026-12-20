@@ -31,38 +31,11 @@ using namespace loom;
 using namespace vm;
 using namespace test;
 
-template <std::unsigned_integral T>
-constexpr T halt = static_cast<T>(-1);
-
 constexpr std::size_t min_vec_size = 100;
 constexpr std::size_t max_vec_size = 1000;
 
-template <typename _Sorter>
-struct sorter_name;
-
-template <typename... Ts>
-struct sorter_name<bve::CountingSorter<Ts...>>
-{
-    static constexpr char chars[] = "bve counting sort";
-};
-
-template <typename... Ts>
-struct sorter_name<simd::CountingSorter<Ts...>>
-{
-    static constexpr char chars[] = "simd counting sort";
-};
-
-template <std::unsigned_integral Index, Index num_blocks>
-auto
-make_pc_gen(RandomState& rs, const double p = 0.9) noexcept
-{
-    auto pc_gen   = rs.make_gen<Index>(static_cast<Index>(0), num_blocks - 1);
-    auto halt_gen = [pc_gen, gb = rs.make_gen<bool>(p)]() mutable noexcept
-    { return gb() ? pc_gen() : halt<Index>; };
-    return std::pair{pc_gen, halt_gen};
-}
-
-template <template <typename, typename> typename _Sorter, unsigned num_blocks>
+template <template <typename, typename, std::size_t> typename _Sorter,
+          unsigned num_blocks>
 struct CountingSortTestSuite
 {
     template <typename T>
@@ -84,12 +57,12 @@ struct CountingSortTestSuite
                                    pc,
                                    std::vector,
                                    CacheLineAlignedAllocator>;
-        using sorter = _Sorter<K, memory>;
+        using sorter = _Sorter<K, memory, 4>;
 
         auto [_, pcgen] = make_pc_gen<index_t, num_blocks>(rs);
         auto sgen =
             [ugen = rs.make_gen<unsigned>(100u, 10000u)]() mutable noexcept
-        { return align_up(ugen(), 32u); };
+        { return align_up(ugen(), 64u); };
         auto valgen =
             rs.make_gen<T>(static_cast<T>(-100000), static_cast<T>(100000));
         auto chash = [](const memory& m) noexcept
@@ -201,7 +174,7 @@ main(int argc, char* argv[])
                   "introsort"));
 
     test_suites_types(
-        all_floats{},
+        all_ints{},
         type_sequence<CountingSortTestSuite<bve::CountingSorter, 10>,
                       CountingSortTestSuite<simd::CountingSorter, 10>>{},
         track,
