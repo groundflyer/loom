@@ -90,7 +90,7 @@ get_num_runs(Logger& logger, const PR& parse_results) noexcept
         parse_results.template get_opt<'n'>();
 
     if(!onr)
-        logger.warning("Failed to parse num-runs. Falling to default {}",
+        logger.warning("Failed to parse num-runs. Falling back to default {}",
                        def_num_runs);
 
     return onr.value_or(def_num_runs);
@@ -104,8 +104,9 @@ get_sample_size(Logger& logger, const PR& parse_results) noexcept
         parse_results.template get_opt<'s'>();
 
     if(!onr)
-        logger.warning("Failed to parse sample-size. Falling to default {}",
-                       def_sample_size);
+        logger.warning(
+            "Failed to parse sample-size. Falling back to default {}",
+            def_sample_size);
 
     return align_up(onr.value_or(def_sample_size), 64ul);
 }
@@ -130,6 +131,17 @@ get_file(Logger& logger, const PR& parse_results) noexcept
     }
 
     return file;
+}
+
+template <typename PR>
+unsigned
+get_seed(Logger& logger, const PR& parse_results) noexcept
+{
+    const std::optional<unsigned> onr = parse_results.template get_opt<'S'>();
+
+    if(!onr) logger.warning("Failed to parse seed. Falling back to 0");
+
+    return onr.value_or(0u);
 }
 
 template <typename PR>

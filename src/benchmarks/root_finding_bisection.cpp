@@ -56,7 +56,7 @@ main(int argc, char* argv[])
     const std::size_t sample_size = get_sample_size(logger, parse_results);
     const std::size_t num_runs    = get_num_runs(logger, parse_results);
     std::FILE*        file        = get_file(logger, parse_results);
-    RandomState       rs{parse_results.template get_opt<'S'>().value()};
+    RandomState       rs{get_seed(logger, parse_results)};
 
     log_info(logger, num_runs);
 
