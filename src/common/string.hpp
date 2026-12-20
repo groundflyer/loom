@@ -87,6 +87,33 @@ struct sl2cs_impl<s, std::index_sequence<Idxs...>>
 {
     using type = char_sequence<s[Idxs]...>;
 };
+
+template <bool end, std::unsigned_integral auto I, typename S, unsigned base>
+class i2s_impl;
+
+template <std::unsigned_integral auto I, typename S, unsigned base>
+class i2s_impl<false, I, S, base>
+{
+    static constexpr auto          div = I / base;
+    static constexpr auto          rem = I % base;
+    static constexpr bool          end = magnitude(div, base) == 0u;
+    static constexpr decltype(rem) ten = 10;
+    static constexpr char          c = rem < ten ? '0' + rem : 'A' + rem % ten;
+
+  public:
+    using type = i2s_impl<end, div, intlist::cons<c, S>, base>::type;
+};
+
+template <std::unsigned_integral auto I, typename S, unsigned base>
+class i2s_impl<true, I, S, base>
+{
+    static constexpr auto          rem = I % base;
+    static constexpr decltype(rem) ten = 10;
+    static constexpr char          c = rem < ten ? '0' + rem : 'A' + rem % ten;
+
+  public:
+    using type = intlist::cons<c, S>;
+};
 } // namespace detail
 
 /// @brief Constraint of char_sequence.
@@ -103,6 +130,10 @@ using sl2cs =
 template <CharSequence S>
 inline constexpr std::string_view cs2sv =
     std::string_view(intlist::array<S>, intlist::length<S>);
+
+/// @brief Convert unsigned integer @p I into char_sequence.
+template <std::unsigned_integral auto I, unsigned base = 10>
+using i2s = detail::i2s_impl<(I < base), I, char_sequence<>, base>::type;
 /// @}
 
 struct ReadException

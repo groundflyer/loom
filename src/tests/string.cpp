@@ -37,6 +37,8 @@ using namespace loom;
 #define TEST_read_number(T, VAL) \
     static_assert(s2f<T>(#VAL).value() == static_cast<T>(VAL))
 
+#define TEST_i2s(I, V, B) static_assert(std::is_same_v<V, i2s<I, B>>)
+
 TEST_s2f(float, 0);
 TEST_s2f(float, 1);
 TEST_s2f(float, 1234.567);
@@ -72,6 +74,15 @@ TEST_read_number(double, -2430.5e4);
 FAIL_read_number("e334g");
 FAIL_read_number("-");
 FAIL_read_number("+");
+
+TEST_i2s(0u, sl2cs<"0">, 10);
+TEST_i2s(5u, sl2cs<"5">, 10);
+TEST_i2s(15u, sl2cs<"15">, 10);
+TEST_i2s(938247u, sl2cs<"938247">, 10);
+TEST_i2s(1u, sl2cs<"1">, 2);
+TEST_i2s(0b1011u, sl2cs<"1011">, 2);
+TEST_i2s(0xBu, sl2cs<"B">, 16);
+TEST_i2s(0x3A04C8Fu, sl2cs<"3A04C8F">, 16);
 
 static_assert(std::is_same_v<char_sequence<'t', 'e', 's', 't'>, sl2cs<"test">>);
 
