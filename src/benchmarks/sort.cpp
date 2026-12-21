@@ -123,6 +123,7 @@ class SortBenchmarkSuite
                               sb_bve_ct<4>{sample_size, rs},
                               sb_bve_ct<8>{sample_size, rs},
                               sb_bve_ct<16>{sample_size, rs},
+                              sb_bve_ct<32>{sample_size, rs},
                               SortBenchmark<simd::CountingSorter<K, memory>,
                                             type,
                                             num_blocks,
@@ -134,6 +135,11 @@ template <typename T, unsigned nb, unsigned nv>
 using mk_param = type_sequence<T,
                                std::integral_constant<unsigned, nb>,
                                std::integral_constant<unsigned, nv>>;
+
+template <unsigned I>
+using mku = std::integral_constant<unsigned, I>;
+
+using tts = type_sequence<mku<10>, mku<30>, mku<60>>;
 
 int
 main(int argc, char* argv[])
@@ -149,26 +155,7 @@ main(int argc, char* argv[])
     log_info(logger, num_runs);
 
     bm_suite_types(
-        type_sequence<mk_param<float, 10, 10>,
-                      mk_param<float, 10, 60>,
-                      mk_param<float, 60, 10>,
-                      mk_param<float, 60, 60>,
-                      mk_param<float, 30, 30>,
-                      mk_param<double, 10, 10>,
-                      mk_param<double, 10, 60>,
-                      mk_param<double, 60, 10>,
-                      mk_param<double, 60, 60>,
-                      mk_param<double, 30, 30>,
-                      mk_param<std::int8_t, 10, 10>,
-                      mk_param<std::int8_t, 10, 60>,
-                      mk_param<std::int8_t, 60, 10>,
-                      mk_param<std::int8_t, 60, 60>,
-                      mk_param<std::int8_t, 30, 30>,
-                      mk_param<std::int16_t, 10, 10>,
-                      mk_param<std::int16_t, 10, 60>,
-                      mk_param<std::int16_t, 60, 10>,
-                      mk_param<std::int16_t, 60, 60>,
-                      mk_param<std::int16_t, 30, 30>>{},
+        typelist::cartesian<all_ints, tts, tts>{},
         []<typename P, typename... Args>(Args&&... args) noexcept
         { return SortBenchmarkSuite<P>{}(std::forward<Args>(args)...); },
         sample_size,
