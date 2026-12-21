@@ -4074,10 +4074,13 @@ class hybrid_compiler
         bve::Memory<reg_types, reg_names, pc, std::vector, allocator>;
     using memory_view = memory::view_type;
 
-    using facade = ConcurrentStreamFacade<K,
-                                          std::vector,
-                                          allocator,
-                                          CountingSorter<K, memory>>;
+    using facade = ConcurrentStreamFacade<
+        K,
+        std::vector,
+        allocator,
+        std::conditional_t<(K::num_blocks > 32u) || (sizeof(index_t) < 4),
+                           bve::CountingSorter<K, memory, 16>,
+                           CountingSorter<K, memory>>>;
 
     template <typename View>
         requires(pv_extent<View> == N)
