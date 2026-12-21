@@ -67,24 +67,24 @@ struct info
 #if defined(__AVX512F__)
     static constexpr char value[] = "avx512f"
 #if defined(__AVX512DQ__)
-                                    ",avx512dq"
+                                    ";avx512dq"
 #endif
 #if defined(__AVX512BW__)
-                                    ",avx512bw"
+                                    ";avx512bw"
 #endif
 #if defined(__AVX512ER__)
-                                    ",avx512er"
+                                    ";avx512er"
 #endif
         ;
 #elif defined(__AVX2__)
     static constexpr char value[] = "avx2"
 #if defined(__FMA__)
-                                    ",fma"
+                                    ";fma"
 #endif;
 #elif defined(__AVX__)
     static constexpr char value[] = "avx";
 #else
-    static constexpr char value[] = "sse4.2 or older";
+    static constexpr char value[] = "sse";
 #endif
 };
 
