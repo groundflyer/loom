@@ -174,7 +174,7 @@ main(int argc, char* argv[])
                   "introsort"));
 
     test_suites_types(
-        all_ints{},
+        typelist::join<all_ints, all_floats>{},
         type_sequence<CountingSortTestSuite<bve::CountingSorter, 10>,
                       CountingSortTestSuite<simd::CountingSorter, 10>>{},
         track,
