@@ -2701,9 +2701,9 @@ counting_sort(_Memory& in, _Memory& out) noexcept
 
     using index_vector_t = packed_vector<index_t, N>;
 
-    constexpr index_t halt_pos = static_cast<index_t>(K::num_blocks);
+    constexpr fsize_t halt_pos = K::num_blocks;
 
-    index_t bins[num_bins] = {};
+    fsize_t bins[num_bins] = {};
 
     // histogram
     for(std::size_t pos = 0; pos < in.size(); pos += N)
@@ -2717,8 +2717,8 @@ counting_sort(_Memory& in, _Memory& out) noexcept
     const fsize_t ret = bins[num_bins - 1];
 
     // prefix sum
-    // no point in vectorizing this - num_bins is usually too small
-    for(index_t i = 1; i < num_bins; ++i) bins[i] += bins[i - 1];
+    for(fsize_t i = 1; i < num_bins; ++i)
+        bins[i] += bins[static_cast<fsize_t>(i - 1)];
 
     // fill out
 #if defined(__AVX512F__)
@@ -2732,9 +2732,9 @@ counting_sort(_Memory& in, _Memory& out) noexcept
             bool         is_halt = true;
             for(int j = 0; j < static_cast<int>(N); ++j)
             {
-                const int  ij = i - j;
-                const int  j2 = N - j - 1;
-                const auto pc = in.pc()[ij];
+                const int     ij = i - j;
+                const int     j2 = N - j - 1;
+                const fsize_t pc = in.pc()[ij];
                 is_halt &= pc == halt_pos;
                 vindex_out[j2] = --bins[fit_in_bins(pc, halt_pos)];
                 vindex_in[j2]  = ij;
@@ -2759,9 +2759,11 @@ counting_sort(_Memory& in, _Memory& out) noexcept
                 typelist::for_each(typename K::variables1{}, f);
         }
     }
+    else
 #endif
-    for(int i = in.size() - 1; i >= 0; --i)
-        out[--bins[fit_in_bins(in.pc()[i], halt_pos)]] = in[i];
+        for(int i = in.size() - 1; i >= 0; --i)
+            out[--bins[fit_in_bins(static_cast<fsize_t>(in.pc()[i]),
+                                   halt_pos)]] = in[i];
 
     return ret;
 }

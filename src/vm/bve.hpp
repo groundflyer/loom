@@ -900,7 +900,7 @@ counting_sort(_Memory& in, _Memory& out) noexcept
     constexpr index_t halt_pos = static_cast<index_t>(K::num_blocks);
 
     using bins_t =
-        typelist::to<typelist::repeat<H, std::array<index_t, num_bins>>,
+        typelist::to<typelist::repeat<H, std::array<fsize_t, num_bins>>,
                      std::tuple>;
     using bins_idxs = std::make_index_sequence<H>;
 
@@ -926,13 +926,15 @@ counting_sort(_Memory& in, _Memory& out) noexcept
         static_cast<index_t>(0));
 
     // prefix sum
-    index_t full_h[num_bins] = {};
+    fsize_t full_h[num_bins] = {};
     for(index_t k = 0; k < num_bins; ++k)
         full_h[k] = fold_tuple(
             map_tuple(bins, [k](const auto& h) noexcept { return h[k]; }),
-            std::plus<index_t>{},
-            static_cast<index_t>(0));
-    for(index_t k = 1; k < num_bins; ++k) full_h[k] += full_h[k - 1];
+            std::plus<fsize_t>{},
+            static_cast<fsize_t>(0));
+
+    for(fsize_t k = 1; k < num_bins; ++k)
+        full_h[k] += full_h[static_cast<fsize_t>(k - 1)];
 
     // fill out
     for(int k = in.size() - 1; k >= 0; --k)
