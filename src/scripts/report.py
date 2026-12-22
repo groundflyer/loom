@@ -33,61 +33,65 @@ orig_methods = ['reference',
                 'hybrid-stream',
                 'hybrid-full-range']
 
-pt1_suite=('pt_const_b1_t0.0001_d2',
-           'pt_const_b1_t0.0001_d20',
-           'pt_const_b1_t0.0001_d5',
-           'pt_const_b1_t0.0005_d2',
-           'pt_const_b1_t0.0005_d20',
-           'pt_const_b1_t0.0005_d5',
-           'pt_const_b1_t0.001_d2',
-           'pt_const_b1_t0.001_d20',
-           'pt_const_b1_t0.001_d5',
-           'pt_const_b20_t0.0001_d2',
-           'pt_const_b20_t0.0001_d20',
-           'pt_const_b20_t0.0001_d5',
-           'pt_const_b20_t0.0005_d2',
-           'pt_const_b20_t0.0005_d20',
-           'pt_const_b20_t0.0005_d5',
-           'pt_const_b20_t0.001_d2',
-           'pt_const_b20_t0.001_d20',
-           'pt_const_b20_t0.001_d5',
-           'pt_const_b5_t0.0001_d2',
-           'pt_const_b5_t0.0001_d20',
-           'pt_const_b5_t0.0001_d5',
-           'pt_const_b5_t0.0005_d2',
-           'pt_const_b5_t0.0005_d20',
-           'pt_const_b5_t0.0005_d5',
-           'pt_const_b5_t0.001_d2',
-           'pt_const_b5_t0.001_d20',
-           'pt_const_b5_t0.001_d5')
+simd_suite=('SIMD', ('fp_mix', 'int_mix', 'threefry'))
 
-pt2_suite=('pt2_const_b1_t0.0001_d2',
-           'pt2_const_b1_t0.0001_d20',
-           'pt2_const_b1_t0.0001_d5',
-           'pt2_const_b1_t0.0005_d2',
-           'pt2_const_b1_t0.0005_d20',
-           'pt2_const_b1_t0.0005_d5',
-           'pt2_const_b1_t0.001_d2',
-           'pt2_const_b1_t0.001_d20',
-           'pt2_const_b1_t0.001_d5',
-           'pt2_const_b20_t0.0001_d2',
-           'pt2_const_b20_t0.0001_d20',
-           'pt2_const_b20_t0.0001_d5',
-           'pt2_const_b20_t0.0005_d2',
-           'pt2_const_b20_t0.0005_d20',
-           'pt2_const_b20_t0.0005_d5',
-           'pt2_const_b20_t0.001_d2',
-           'pt2_const_b20_t0.001_d20',
-           'pt2_const_b20_t0.001_d5',
-           'pt2_const_b5_t0.0001_d2',
-           'pt2_const_b5_t0.0001_d20',
-           'pt2_const_b5_t0.0001_d5',
-           'pt2_const_b5_t0.0005_d2',
-           'pt2_const_b5_t0.0005_d20',
-           'pt2_const_b5_t0.0005_d5',
-           'pt2_const_b5_t0.001_d2',
-           'pt2_const_b5_t0.001_d20',
-           'pt2_const_b5_t0.001_d5')
+pt1_suite=('Path-tracer v1',
+           ('pt_const_b1_t0.0001_d2',
+            'pt_const_b1_t0.0001_d20',
+            'pt_const_b1_t0.0001_d5',
+            'pt_const_b1_t0.0005_d2',
+            'pt_const_b1_t0.0005_d20',
+            'pt_const_b1_t0.0005_d5',
+            'pt_const_b1_t0.001_d2',
+            'pt_const_b1_t0.001_d20',
+            'pt_const_b1_t0.001_d5',
+            'pt_const_b20_t0.0001_d2',
+            'pt_const_b20_t0.0001_d20',
+            'pt_const_b20_t0.0001_d5',
+            'pt_const_b20_t0.0005_d2',
+            'pt_const_b20_t0.0005_d20',
+            'pt_const_b20_t0.0005_d5',
+            'pt_const_b20_t0.001_d2',
+            'pt_const_b20_t0.001_d20',
+            'pt_const_b20_t0.001_d5',
+            'pt_const_b5_t0.0001_d2',
+            'pt_const_b5_t0.0001_d20',
+            'pt_const_b5_t0.0001_d5',
+            'pt_const_b5_t0.0005_d2',
+            'pt_const_b5_t0.0005_d20',
+            'pt_const_b5_t0.0005_d5',
+            'pt_const_b5_t0.001_d2',
+            'pt_const_b5_t0.001_d20',
+            'pt_const_b5_t0.001_d5'))
+
+pt2_suite=('Path-tracer v2',
+           ('pt2_const_b1_t0.0001_d2',
+            'pt2_const_b1_t0.0001_d20',
+            'pt2_const_b1_t0.0001_d5',
+            'pt2_const_b1_t0.0005_d2',
+            'pt2_const_b1_t0.0005_d20',
+            'pt2_const_b1_t0.0005_d5',
+            'pt2_const_b1_t0.001_d2',
+            'pt2_const_b1_t0.001_d20',
+            'pt2_const_b1_t0.001_d5',
+            'pt2_const_b20_t0.0001_d2',
+            'pt2_const_b20_t0.0001_d20',
+            'pt2_const_b20_t0.0001_d5',
+            'pt2_const_b20_t0.0005_d2',
+            'pt2_const_b20_t0.0005_d20',
+            'pt2_const_b20_t0.0005_d5',
+            'pt2_const_b20_t0.001_d2',
+            'pt2_const_b20_t0.001_d20',
+            'pt2_const_b20_t0.001_d5',
+            'pt2_const_b5_t0.0001_d2',
+            'pt2_const_b5_t0.0001_d20',
+            'pt2_const_b5_t0.0001_d5',
+            'pt2_const_b5_t0.0005_d2',
+            'pt2_const_b5_t0.0005_d20',
+            'pt2_const_b5_t0.0005_d5',
+            'pt2_const_b5_t0.001_d2',
+            'pt2_const_b5_t0.001_d20',
+            'pt2_const_b5_t0.001_d5'))
 
 
 def get_last_line(p) -> str:
@@ -126,12 +130,6 @@ class Record:
     id: BenchmarkID
     time: float
 
-def get_size(s) -> int | None:
-    return int(s) if s.isdecimal() else None
-
-def get_type(s) -> str | None:
-    return s if s in ('f32', 'f64', 'u32', 'u64') else None
-
 def parse_bool(s) -> bool:
     return s == 'true'
 
@@ -155,7 +153,7 @@ def make_bid(l) -> BenchmarkID:
     extract_prop = lambda prop, parser: parse_attrs(tail, lambda s: get_prop(s, prop, parser))
 
     return BenchmarkID(method=Method[sm_prep(ss[0])],
-                       type=extract_prop('value_type', get_type),
+                       type=extract_prop('value_type', lambda x: x),
                        sample_size=extract_prop('sample_size', int),
                        ts=extract_prop('ts', parse_bool),
                        tbd=extract_prop('tbd', parse_bool),
@@ -170,7 +168,7 @@ def parse_record(line: str) -> Record:
                   fast_math=vals[3].split(':')[1] == "true",
                   cpu=vals[4],
                   simd=vals[5],
-                  id= make_bid(vals[6]),
+                  id=make_bid(vals[6]),
                   time=float(vals[7]))
 
 def get_records(p, k):
@@ -178,8 +176,24 @@ def get_records(p, k):
     with p.open() as f:
         return list(filter(k, (parse_record(l) for l in f)))
 
-def get_unique_bids(records):
-    return set(r.id for r in records)
+def get_top_simd(records):
+    unique_simds = list(set(r.simd for r in records))
+
+    if len(unique_simds) == 1:
+        return unique_simds[0]
+
+    for u in unique_simds:
+        if u.startswith('avx512'):
+            return u
+        elif u.startswith('avx2'):
+            return u
+        elif u.startswith('avx'):
+            return u
+        else:
+            return u
+
+def get_unique_types(records):
+    return
 
 def avg_of(bid: BenchmarkID, records):
     sl = [r.time for r in filter(lambda r: r.id == bid, records)]
@@ -188,23 +202,26 @@ def avg_of(bid: BenchmarkID, records):
 def best_of_methods(bids, records):
     return ((bid, avg_of(bid, records)) for bid in bids)
 
-def h2p_speedup(records):
-    ubids = get_unique_bids(records)
-    hybrid_bids = filter(lambda bid:
-                         bid.method == Method.HYBRID_STREAM or
-                         bid.method == Method.HYBRID_FULL_RANGE,
-                         ubids)
-    pred_bid = next(filter(lambda bid: bid.method == Method.PREDICATED, ubids))
-    hbid, hval = reduce(lambda l, r: l if l[1] < r[1] else r,
-                       best_of_methods(hybrid_bids, records))
-    logger.debug("pred bid: %s", str(asdict(pred_bid)))
-    logger.debug("hybrid bid: %s", str(asdict(hbid)))
-    logger.debug("hybrid avg: %f", hval)
-    pval = avg_of(pred_bid, records)
-    logger.debug("predicated avg: %f", pval)
-    ratio = pval / hval
-    logger.debug("ratio %f", ratio)
-    return ratio, hbid
+def speedup_ratio(records, num_pred, div_pred):
+    ubids = set(r.id for r in records)
+    g = lambda f: min(best_of_methods(filter(f, ubids), records), key=lambda x: x[1])
+    nbid, nval = g(num_pred)
+    dbid, dval = g(div_pred)
+    pval = avg_of(nbid, records)
+    ratio = pval / dval
+    return ratio, dbid
+
+def hybrid_to_predicated_speedup(records):
+    return speedup_ratio(records,
+                         lambda bid: bid.method == Method.PREDICATED,
+                         lambda bid: bid.method in (Method.HYBRID_STREAM, Method.HYBRID_FULL_RANGE))
+
+def simd_to_scalar_speedup(records):
+    top_simd = get_top_simd(records)
+    latest_sample_size = records[-1].id.sample_size
+    return speedup_ratio(list(filter(lambda r: r.id.sample_size == latest_sample_size, records)),
+                         lambda bid: bid.method in (Method.SCALAR, Method.REFERENCE),
+                         lambda bid: bid.method in (Method.PREDICATED, Method.SIMD))
 
 def decode_pt(s):
     _, __, b, t, d = s.split('_')
@@ -213,8 +230,9 @@ def decode_pt(s):
     depth = int(d[1:])
     return blur, threshold, depth
 
-def pt_h2p_report(k, suite_name, benchmarks, log_dir, details=False):
-    xs1 = ((h2p_speedup(get_records(x[1], k)), decode_pt(x[0])) for x in
+def pt_h2p_report(k, suite, log_dir, details=0):
+    suite_name, benchmarks = suite
+    xs1 = ((hybrid_to_predicated_speedup(get_records(x[1], k)), decode_pt(x[0])) for x in
           filter(lambda x: x[1].exists(),
                  ((n, Path(log_dir, n + '.csv')) for n in benchmarks)))
 
@@ -227,6 +245,9 @@ def pt_h2p_report(k, suite_name, benchmarks, log_dir, details=False):
     max_speedup, best = xs[-1]
     min_speedup, worst = xs[0]
     avg_speedup = sum(vs) / l
+
+    if details == 0:
+        return avg_speedup
 
     print("## Hybrid to predicated ratio statistics for {} benchmark suite\n".format(suite_name))
 
@@ -242,7 +263,7 @@ def pt_h2p_report(k, suite_name, benchmarks, log_dir, details=False):
     print(make_row("best", max_speedup, best[0], best[1]))
     print(make_row("worst", min_speedup, worst[0], worst[1]))
 
-    if(details):
+    if details > 1:
         print("\n### Details\n")
         print(header)
         for i, (x, y) in enumerate(xs[::-1], 1):
@@ -250,11 +271,10 @@ def pt_h2p_report(k, suite_name, benchmarks, log_dir, details=False):
 
     print("\n\n")
 
-def report_pt_conf(d, rev, args):
-    with Path(d, pt1_suite[0] + '.csv').open() as f:
-        rec = next(filter(lambda r: r.hash == rev, (parse_record(l) for l in f)))
+    return avg_speedup
 
-    print("""# Configuration
+def format_conf(rec):
+    return """# Configuration
 
 Repo hash: {hash}
 
@@ -265,12 +285,29 @@ Fash-math: {fast_math}
 CPU: {cpu}
 
 SIMD: {simd}
-""".format(**asdict(rec)))
+""".format(**asdict(rec))
 
-    k = lambda r: r.hash == rec.hash
+def report_pt_conf(d, rev_k, args):
+    if args.details:
+        print(format_conf(get_records(Path(d, pt1_suite[1][0] + '.csv'), rev_k)[0]))
 
-    pt_h2p_report(k, "Path-tracer v1", pt1_suite, d, args.details)
-    pt_h2p_report(k, "Path-tracer v2", pt2_suite, d, args.details)
+    return pt_h2p_report(rev_k, pt1_suite, d, args.details), pt_h2p_report(rev_k, pt2_suite, d, args.details)
+
+def report_simd(d, rev_k, args):
+    if args.details:
+        print(format_conf(get_records(Path(d, simd_suite[1][0] + '.csv'), rev_k)[0]))
+
+    ret = {}
+    for bm in simd_suite[1]:
+        all_records = get_records(Path(d, bm + '.csv'), rev_k)
+        for t in sorted(list(set(r.id.type for r in all_records))):
+            type_records = list(filter(lambda r: r.id.type == t, all_records))
+            val = simd_to_scalar_speedup(type_records)[0]
+            ret["{}:{}".format(bm, t)] = val
+            if args.details:
+                print("{}:{} {:0.2f}x".format(bm, t, val))
+
+    return ret
 
 
 def main():
@@ -278,7 +315,9 @@ def main():
     parser.add_argument('path', help='path to directory with benchmarks logs', type=Path)
     parser.add_argument('--hash', help='git repo hash to show stats for', default='')
     parser.add_argument('-v', '--verbose', help='verbose logging', action='store_true')
-    parser.add_argument('-d', '--details', help='print all results', action='store_true')
+    parser.add_argument('-d', '--details', help='print all results', type=int, default=0)
+    parser.add_argument('-s', '--simd', help='SIMD throughput only', action='store_true')
+    parser.add_argument('-g', '--simd-gap', help='report SIMD gap results only', action='store_true')
     args = parser.parse_args()
 
     logging.basicConfig(level=logging.INFO)
@@ -306,11 +345,22 @@ def main():
 
         rev = parse_record(get_last_line(lf)).hash
 
-    if list(d.glob("*.csv")):
-        report_pt_conf(d, rev, args)
-    else:
-        for sd in filter(lambda dd: dd.is_dir() and len(dd.name) == 10, d.glob("*")):
-            report_pt_conf(sd, rev, args)
+    rev_k = lambda r: r.hash == rev
+
+    try:
+        if list(d.glob("*.csv")):
+            if args.simd:
+                report_simd(d, rev_k, args)
+            else:
+                report_pt_conf(d, rev_k, args)
+        else:
+            for sd in filter(lambda dd: dd.is_dir() and len(dd.name) == 10, d.glob("*")):
+                if args.simd:
+                    report_simd(d, rev_k, args)
+                else:
+                    report_pt_conf(sd, rev_k, args)
+    except StopIteration:
+        logger.error("The revision %s is not present for some benchmarks. Run all benchmarks or set hash explicityl", rev)
 
 if __name__ == '__main__':
     main()

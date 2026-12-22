@@ -22,7 +22,7 @@ showhelp() {
     echo "Usage: $0 <BIN_DIR> <LOG_DIR> <CLASS> [bm_args...]"
     echo -e "\tBIN_DIR\tdirectory with compiled benchmarks"
     echo -e "\tLOG_DIR\tdirectory with benchmark logs"
-    echo -e "\tCLASS\tbenchmarks to run: all, light, render"
+    echo -e "\tCLASS\tbenchmarks to run: all, simd, light, render"
     echo -e "\tbm_args...\targuments to pass to the benchmarks, e.g. -n20 -s100000"
 }
 
@@ -36,10 +36,13 @@ LOG_DIR=$2
 CLASS=$3
 shift 3
 
-light=(
-    bm_threefry
+simd=(
     bm_fp_mix
     bm_int_mix
+    bm_threefry
+)
+
+light=(
     bm_factorial
     bm_fibonacci
     bm_root_finding_bisection
@@ -111,15 +114,21 @@ host=`hostname | sha256sum | cut -c1-10`
 userlogdir="${LOG_DIR}/${user_id}/${host}"
 mkdir -p ${userlogdir}
 
-if [[ ${CLASS} == "light" ]]; then
+if [[ ${CLASS} == "simd" ]]; then
+    bms=(${simd[@]})
+    echo "Running SIMD benchmarks"
+elif [[ ${CLASS} == "light" ]]; then
     bms=(${light[@]})
     echo "Running light benchmarks"
 elif [[ ${CLASS} == "render" ]]; then
     echo "Running render benchmarks"
     bms=(${render[@]})
-else
+elif [[ ${CLASS} == "all" ]]; then
     echo "Running all benchmarks"
     bms=(${light[@]} ${render[@]})
+else
+    echo "Unkown class ${CLASS}"
+    exit 1
 fi
 
 for bm in ${bms[@]}; do
