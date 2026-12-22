@@ -31,7 +31,7 @@ SRC_DIR="${${(%):-%x}:A:h}"
 BUILD_DIR="${SRC_DIR}/result"
 DEPLOY_DIR=${1:-`mktemp -du`}
 
-nix build \#site
+nix build \#site --option substitute false
 
 if [[ $DO_SERVE = true ]]; then
     pushd $BUILD_DIR
